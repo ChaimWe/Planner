@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+dist/
+
+# Private keys and certificates
+planner-be/certificates/
+*.pem
+*.key
+
+# Build output
+planner-be/dist/
+planner-fe/dist/
+*.tsbuildinfo

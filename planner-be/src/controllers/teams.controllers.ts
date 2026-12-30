@@ -47,7 +47,10 @@ export const updateTeam = async (req: Request) => {
   if (identity ? !can.administer(actor) : !can.editTeamSettings(actor, params.id)) throw forbidden();
   if (body.name) await assertFreeName(body.name, params.id);
   if (body.viewLock?.active && !body.viewLock.from) throw new AppError('LOCK_NEEDS_DATE', 400);
-  const team = await TeamModel.findByIdAndUpdate(params.id, body, { new: true, runValidators: true }).lean();
+  const team = await TeamModel.findByIdAndUpdate(params.id, body, {
+    returnDocument: 'after',
+    runValidators: true,
+  }).lean();
   if (!team) throw notFound();
   announce('teams', [params.id]);
   announce('assignments', [params.id]);

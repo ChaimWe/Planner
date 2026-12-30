@@ -22,12 +22,13 @@
     "html2canvas": "^1.4.1",
     "mobx": "^6.13.5",
     "mobx-react": "^9.2.0",
+    "planner": "file:..",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-error-boundary": "^4.1.2",
     "react-hotkeys-hook": "^4.6.1",
     "react-icons": "^5.4.0",
-    "react-router-dom": "^6.28.0",
+    "react-router-dom": "^7.18.8",
     "recharts": "^2.15.0",
     "socket.io-client": "^4.8.1"
   },
@@ -39,5 +40,9 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^6.0.0"
+  },
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1"
   }
 }

@@ -24,7 +24,8 @@ export const listDepartments = async () => {
       .map((t) => ({ ...toDto(t), people: counts.find((c) => String(c._id) === String(t._id))?.n ?? 0 })),
   }));
 };
-const linkTeams = async (department: unknown, teams: string[]) => {
+const linkTeams = async (departmentId: unknown, teams: string[]) => {
+  const department = departmentId as string;
   const taken = await TeamModel.findOne({ _id: { $in: teams }, department: { $nin: [null, department] } }).lean();
   if (taken) throw new AppError('TEAM_IN_DEPARTMENT', 409, { team: taken.name });
   await TeamModel.updateMany({ department, _id: { $nin: teams } }, { department: null });
@@ -43,7 +44,7 @@ export const createDepartment = async (req: Request) => {
 export const updateDepartment = async (req: Request) => {
   if (!can.administer(req.actor)) throw forbidden();
   const { teams, ...fields } = req.body;
-  const d = await DepartmentModel.findByIdAndUpdate(req.params.id, fields, { new: true }).lean();
+  const d = await DepartmentModel.findByIdAndUpdate(req.params.id, fields, { returnDocument: 'after' }).lean();
   if (!d) throw notFound();
   if (teams) await linkTeams(d._id, teams);
   announce('departments');

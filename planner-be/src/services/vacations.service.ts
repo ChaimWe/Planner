@@ -13,7 +13,7 @@ import dayjs from 'dayjs';
 
 const TRACK_CODES: SystemCode[] = ['vacation', 'vacationReturn', 'leaveNoon', 'leaveMorning', 'leaveWeekly'];
 const systemShifts = async (team: unknown) => {
-  const rows = await ShiftModel.find({ teams: team, system: { $in: TRACK_CODES }, archivedAt: null }).lean();
+  const rows = await ShiftModel.find({ teams: team as string, system: { $in: TRACK_CODES }, archivedAt: null }).lean();
   return new Map(rows.map((s) => [s.system!, s]));
 };
 

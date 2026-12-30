@@ -51,7 +51,7 @@ export const putPerson = async (shift: Shift, date: string, person: string): Pro
           $addToSet: { people: person },
           $setOnInsert: { teams: shift.teams, tasks: template.map((text) => ({ person: null, text, done: false })) },
         },
-        { upsert: true, new: false },
+        { upsert: true, returnDocument: 'before' },
       ).lean();
       return !before?.people.some((p) => String(p) === person);
     } catch (e) {
@@ -65,7 +65,7 @@ export const takePerson = async (shift: string, date: string, person: string): P
   const before = await AssignmentModel.findOneAndUpdate(
     { shift, date, people: person },
     { $pull: { people: person, tasks: { person } } },
-    { new: false },
+    { returnDocument: 'before' },
   ).lean();
   if (!before) return false;
   await AssignmentModel.deleteOne({ _id: before._id, people: { $size: 0 } });

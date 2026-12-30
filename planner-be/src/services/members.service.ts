@@ -84,7 +84,12 @@ export interface MemberInput {
 }
 
 const assertElsewhere = async (person: unknown, team: unknown, onCall: boolean, dates: string[]) => {
-  const others = await MemberModel.find({ person, team: { $ne: team }, archivedAt: null, active: true }).lean();
+  const others = await MemberModel.find({
+    person: person as string,
+    team: { $ne: team as string },
+    archivedAt: null,
+    active: true,
+  }).lean();
   const permanent = others.find((o) => !o.onCall);
   if (permanent && !onCall) {
     const t = await TeamModel.findById(permanent.team).lean();

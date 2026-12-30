@@ -22,7 +22,7 @@ const tell = (s: Pick<Shift, 'teams' | 'scope'>) => {
 };
 const nextOrder = async (teams: unknown[]) =>
   ((
-    await ShiftModel.findOne({ teams: { $in: teams }, kind: 'shift', archivedAt: null })
+    await ShiftModel.findOne({ teams: { $in: teams as string[] }, kind: 'shift', archivedAt: null })
       .sort({ order: -1 })
       .lean()
   )?.order ?? 0) + 1;

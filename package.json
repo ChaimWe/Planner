@@ -23,7 +23,7 @@
     "verify": "node tools/verify.mjs"
   },
   "dependencies": {
-    "mongodb-memory-server-core": "^10.4.3"
+    "mongodb-memory-server-core": "^12.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

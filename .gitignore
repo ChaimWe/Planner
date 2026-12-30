@@ -16,3 +16,8 @@ planner-be/certificates/
 planner-be/dist/
 planner-fe/dist/
 *.tsbuildinfo
+
+# Local data
+/data/
+/backups/
+/mongodb/

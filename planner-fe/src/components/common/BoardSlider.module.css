@@ -1,0 +1,46 @@
+.slider {
+  flex: 1;
+  min-width: 160px;
+  max-width: 350px;
+  margin-inline: auto;
+}
+.slider :global(.ant-slider) {
+  height: 18px;
+  margin: 0 18px;
+  padding: 0;
+}
+.slider :global(.ant-slider .ant-slider-rail) {
+  inset-inline: -18px;
+  width: auto;
+  height: 18px;
+  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+}
+.slider :global(.ant-slider .ant-slider-track) {
+  background: none;
+}
+.slider :global(.ant-slider .ant-slider-handle) {
+  inset-block-start: 0;
+  width: 36px;
+  height: 18px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--primary);
+  box-shadow:
+    0 0 0 2px rgb(0 0 0 / 15%),
+    0 2px 4px rgb(0 0 0 / 20%);
+}
+.slider :global(.ant-slider .ant-slider-handle)::after,
+.slider :global(.ant-slider .ant-slider-handle)::before {
+  content: none;
+}
+.slider :global(.ant-slider .ant-slider-handle:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .slider {
+    display: none;
+  }
+}

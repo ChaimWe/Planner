@@ -1,0 +1,62 @@
+.grid {
+  display: grid;
+  gap: 8px;
+  width: var(--tools-in);
+  max-width: 100%;
+}
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: max(5.5vh, 46px);
+  padding: 4px 1vw;
+  border: 0;
+  border-inline-start: 4px solid var(--primary);
+  border-radius: var(--r1);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  text-align: start;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: box-shadow var(--normal) ease;
+}
+.card:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+}
+.card:disabled {
+  cursor: default;
+}
+.card > span {
+  display: grid;
+  min-width: 0;
+}
+.card strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 600;
+}
+.card strong small {
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+.label {
+  margin-block-start: 3px;
+  font-size: 13px;
+}
+.card > svg {
+  flex: none;
+  font-size: 24px;
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .grid {
+    width: 100%;
+  }
+  .label {
+    font-size: 16px;
+  }
+}

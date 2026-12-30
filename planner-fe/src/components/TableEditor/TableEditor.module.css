@@ -1,0 +1,61 @@
+.form {
+  display: grid;
+  gap: var(--s4);
+  padding-block-start: var(--s4);
+}
+.field {
+  display: grid;
+  gap: var(--s1);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--fs-s);
+}
+.muted {
+  color: var(--text-2);
+}
+.pool {
+  display: grid;
+  gap: var(--s3);
+  max-height: 300px;
+  overflow-y: auto;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+}
+.checks label {
+  min-height: 36px;
+  align-items: center;
+}
+.group {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  background: var(--surface-2);
+  border-radius: var(--r2);
+}
+.groupHead {
+  display: flex;
+  align-items: end;
+  gap: var(--s2);
+}
+.groupHead > div {
+  flex: 1;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  padding-inline-start: var(--s2);
+  background: var(--surface);
+  border-radius: var(--r1);
+}
+.item > span:first-child {
+  flex: 1;
+  min-width: 0;
+}

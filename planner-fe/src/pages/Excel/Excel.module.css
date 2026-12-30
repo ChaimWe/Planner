@@ -1,0 +1,285 @@
+/* The spreadsheet of the original: thin grey lines, one colour for a cell, half of the days in view. */
+.bar {
+  display: flex;
+  justify-content: center;
+  margin-block: 14px 15px;
+}
+.touch {
+  display: none;
+}
+.scroll {
+  max-height: 75vh;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  background: var(--surface);
+  border-radius: var(--r1);
+  scrollbar-width: none;
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.wide {
+  width: 200%;
+}
+.table th,
+.table td {
+  border-block-end: 1px solid var(--line-strong);
+  border-inline-end: 1px solid var(--line-strong);
+}
+.table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  height: 8vh;
+  padding: 0;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+.table thead th.corner {
+  inset-inline-start: 0;
+  z-index: 3;
+  width: 124px;
+  padding: 2px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.date {
+  display: grid;
+  place-items: center;
+  height: 4vh;
+  border-block-end: 1px solid var(--line-strong);
+  font-size: 0.93rem;
+  letter-spacing: -0.03em;
+}
+.weekday {
+  display: grid;
+  place-items: center;
+  min-height: calc(4vh - 1px);
+}
+.special {
+  display: block;
+  padding-block-end: 2px;
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.15;
+}
+.table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  padding: 2px 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+.table tbody .lead th {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+}
+.table tbody .call th {
+  background: var(--surface-2);
+}
+.table tbody th.line {
+  background: color-mix(in srgb, var(--primary) 15%, var(--surface)) !important;
+}
+.table td.line {
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+.table thead th.line {
+  box-shadow: inset 0 -3px 0 var(--primary);
+}
+.today .weekday,
+.today .date {
+  color: var(--today);
+}
+.gap td {
+  height: 3px;
+  padding: 0;
+  background: var(--surface-2);
+}
+.cell {
+  position: relative;
+  height: 4vh;
+  padding: 0;
+}
+.anchor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 4vh;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--surface-3);
+}
+.button:focus-visible,
+.chosen .button {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 0;
+}
+.button[disabled] {
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--faint) calc(50% - 1px) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+  cursor: default;
+}
+.part {
+  display: block;
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 3px 1px 2px;
+  background: var(--shift);
+  color: var(--shift-ink);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+.plus {
+  position: absolute;
+  inset-block-end: 1px;
+  inset-inline: 0;
+  justify-content: center;
+  opacity: 0;
+}
+.button:hover .plus {
+  opacity: 1;
+}
+.download.download {
+  position: fixed;
+  inset-block-end: 48px;
+  inset-inline-end: calc(var(--tools) + 24px);
+  z-index: 5;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  font-size: 18px;
+  box-shadow: var(--shadow-2);
+}
+:global([data-panel='closed']) .download {
+  inset-inline-end: 24px;
+}
+
+.menu {
+  display: grid;
+  gap: 12px;
+  width: 240px;
+  max-height: 40vh;
+  padding: 4px 4px 8px;
+  overflow-y: auto;
+}
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(6vh, var(--tap));
+  padding: 0 24px 0 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r1);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  font-size: 1.1rem;
+  text-align: start;
+  cursor: pointer;
+}
+.act {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  background: var(--act);
+  color: transparent;
+  transition: width var(--normal) var(--ease);
+}
+.choice:hover .act,
+.choice:focus-visible .act {
+  width: 100%;
+  color: var(--on-head);
+}
+.add {
+  --act: var(--add);
+}
+.remove {
+  --act: var(--take);
+}
+
+@media (max-width: 1199px), (any-hover: none) {
+  .bar {
+    display: none;
+  }
+  .touch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll {
+    max-height: var(--fit);
+    scrollbar-width: auto;
+  }
+  .table,
+  .wide {
+    width: max-content;
+    min-width: 100%;
+  }
+  .table thead th {
+    width: 104px;
+    font-size: 1rem;
+  }
+  .button {
+    min-height: var(--tap);
+    font-size: 0.875rem;
+  }
+  .special {
+    font-size: 0.8125rem;
+  }
+  .download.download {
+    inset-inline-end: 16px;
+    inset-block-end: 20px;
+    width: 48px;
+    height: 48px;
+  }
+  /* No pointer to hover with: the word is always there. */
+  .choice {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .act,
+  .choice:hover .act,
+  .choice:focus-visible .act {
+    position: static;
+    width: auto;
+    padding: 4px 8px;
+    border-radius: var(--r1);
+    color: var(--on-head);
+    font-size: 0.875rem;
+  }
+}

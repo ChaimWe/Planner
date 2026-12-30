@@ -1,0 +1,100 @@
+.day {
+  display: grid;
+  gap: var(--s5);
+}
+.field {
+  display: grid;
+  gap: var(--s1);
+  padding-block: var(--s3);
+}
+.quote {
+  padding: var(--s3);
+  background: var(--surface-2);
+  border-radius: var(--r2);
+  overflow-wrap: anywhere;
+}
+.big {
+  font-size: 28px;
+  font-weight: 600;
+}
+.lead {
+  margin-block-end: 2rem;
+  font-size: 17px;
+  font-weight: 600;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 0;
+}
+.contact > div {
+  flex: 1 1 180px;
+  padding-inline: 24px;
+  border-inline-start: 1px solid var(--line);
+}
+.contact > div:first-child {
+  border: 0;
+}
+.contact dt {
+  font-weight: 600;
+}
+.contact dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--success);
+  font-weight: 700;
+}
+/* The title of the day's tasks is on the left and its x on the right, as in the original. */
+.mirror :global(.ant-modal-close) {
+  inset-inline: 17px auto;
+}
+.mirror :global(.ant-modal-header) {
+  padding-inline-start: 40px;
+}
+.dayTitle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.dayTitle svg {
+  font-size: 18px;
+}
+.notes :global(.ant-modal-header) {
+  margin: 0;
+}
+.notes :global(.ant-modal-close):not(:focus-visible) {
+  opacity: 0;
+}
+.notes:hover :global(.ant-modal-close) {
+  opacity: 1;
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .contact dd a {
+    min-height: var(--tap);
+  }
+  .contact > div {
+    border: 0;
+    padding-inline: 0;
+  }
+  .notes :global(.ant-modal-close):not(:focus-visible) {
+    opacity: 1;
+  }
+  .notes :global(.ant-modal-content) {
+    padding-block-start: 48px;
+  }
+}
+.missing {
+  color: var(--text-2);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: var(--tap);
+  border-block-end: 1px solid var(--line);
+}

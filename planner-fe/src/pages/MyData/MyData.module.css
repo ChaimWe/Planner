@@ -1,0 +1,32 @@
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s1) var(--s4);
+}
+.details dt {
+  color: var(--text-2);
+}
+.text {
+  display: grid;
+  gap: var(--s4);
+  max-width: 72ch;
+}
+.text h2 {
+  padding-block-start: var(--s3);
+}
+.text ul {
+  display: grid;
+  gap: var(--s2);
+  padding-inline-start: var(--s5);
+}
+.text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.text th,
+.text td {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}

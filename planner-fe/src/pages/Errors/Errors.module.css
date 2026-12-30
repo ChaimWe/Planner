@@ -1,0 +1,11 @@
+.center {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--s5);
+  min-height: 100svh;
+  padding: var(--s5) var(--s4);
+}
+.center > :global(.ant-result) {
+  padding-inline: 0;
+}

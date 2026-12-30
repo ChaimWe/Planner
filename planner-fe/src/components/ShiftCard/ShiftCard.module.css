@@ -1,0 +1,339 @@
+.card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  max-height: max(14vh, 128px);
+  background: var(--surface);
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+  transition: box-shadow 0.2s ease;
+}
+/* Room for the red label, so that the person under it is seen as well. */
+.card:has(.away) {
+  max-height: max(19vh, 166px);
+}
+.card:hover {
+  box-shadow: 0 3px 10px rgb(0 0 0 / 14%);
+}
+.chosen {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 5px rgb(38 191 191 / 22%),
+    0 3px 10px rgb(0 0 0 / 14%);
+}
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding-inline: 0.6vw 8px;
+  border-radius: 9px 9px 0 0;
+  background: var(--shift);
+  color: var(--shift-ink);
+}
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--shift) 80%, #000);
+  color: var(--shift-ink);
+  font-size: 11px;
+}
+button.square {
+  cursor: pointer;
+}
+button.square::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.square svg {
+  width: 11px;
+  height: 11px;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: start;
+  cursor: pointer;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 78%);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+.under {
+  color: #b3261e;
+}
+.exact {
+  color: #14683a;
+}
+.over {
+  color: #1d55c4;
+}
+.none {
+  color: #333;
+}
+.x {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: -8px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid #d9534f;
+  border-radius: 50%;
+  background: #fff;
+  color: #b33430;
+  font-size: 8px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 15%);
+  cursor: pointer;
+}
+.x::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.x:hover {
+  background: #fdecea;
+}
+.people {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 0.5vh;
+  padding: 0.6vh 0.4vw;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.people > li {
+  width: 100%;
+}
+.person {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0.3vh 0.4vw;
+  background: var(--surface);
+  border: 1px solid #e6e9ef;
+  border-radius: var(--r1);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 8%);
+}
+.person:hover {
+  background: rgb(210 227 255);
+  transition: background-color 0.4s ease;
+}
+.name {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+/* Somebody who is also away, or on another duty, that day. */
+.away {
+  background: #b3b3b3;
+}
+.away .name {
+  color: #3a3a3a;
+}
+.tag {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 100%;
+  padding: 0 8px;
+  border-radius: 0 0 8px 8px;
+  background: #c62f37;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* The label has a line of its own above the person, two when it is long. */
+.away {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  row-gap: 1px;
+  padding-block-start: 0;
+}
+.remove {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 1px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #c62f37;
+  font-size: 15px;
+  opacity: 0;
+  cursor: pointer;
+}
+.remove::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.person:hover .remove,
+.remove:focus-visible {
+  opacity: 1;
+}
+.empty {
+  display: grid;
+  gap: 0.3vh;
+  padding: 0.4vh 0.2vw;
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+}
+.here {
+  flex: none;
+  min-height: var(--tap);
+  margin: 4px;
+  border: 2px dashed var(--primary);
+  border-radius: var(--r1);
+  background: none;
+  color: var(--focus);
+  font-weight: 600;
+  cursor: pointer;
+}
+.here:hover {
+  background: var(--selected);
+}
+:global([data-theme='dark']) .card,
+:global([data-theme='dark']) .person {
+  border-color: var(--line);
+}
+:global([data-theme='dark']) .person:not(.away):hover {
+  background: var(--surface-2);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .card.card {
+    max-height: none;
+  }
+  .head {
+    min-height: var(--tap);
+    padding-inline: 8px;
+  }
+  .title {
+    min-height: var(--tap);
+  }
+  .square {
+    width: 26px;
+    height: 26px;
+  }
+  button.square::after {
+    inset: -9px;
+  }
+  .name {
+    font-size: 16px;
+  }
+  .person {
+    padding: 4px 8px;
+  }
+  .badge {
+    min-width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  .remove {
+    position: static;
+    width: var(--tap);
+    height: var(--tap);
+    background: none;
+    font-size: 20px;
+    opacity: 1;
+  }
+  .x {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .x::after {
+    inset: -9px;
+  }
+  .empty,
+  .tag {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+/* A narrow column (a small laptop, or an open menu): the space goes to the names. */
+@container (max-width: 125px) {
+  .head {
+    gap: 4px;
+    padding-inline: 5px 3px;
+  }
+}
+@container (max-width: 108px) {
+  .title {
+    font-size: 12px;
+  }
+  .head {
+    gap: 3px;
+    padding-inline: 3px 2px;
+  }
+  .square {
+    width: 17px;
+  }
+  .badge {
+    min-width: 21px;
+    padding: 0 1px;
+    letter-spacing: -0.3px;
+  }
+  .person {
+    gap: 5px;
+  }
+  .person > :global(:not(button)):not(.tag, .name) {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+}

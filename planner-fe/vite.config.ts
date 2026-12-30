@@ -1,20 +1,28 @@
-import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
-export default defineConfig(({ mode }) => {
-  // The code reads REACT_APP_* variables (Create React App style).
-  // Put them in planner-fe/.env; Vite exposes them through process.env here.
-  const env = loadEnv(mode, process.cwd(), 'REACT_APP_');
-  const define: Record<string, string> = { 'process.env': '{}' };
-  for (const [key, value] of Object.entries(env)) {
-    define[`process.env.${key}`] = JSON.stringify(value);
-  }
+const API = `http://localhost:${process.env.PORT ?? 4200}`;
 
-  return {
-    plugins: [react()],
-    define,
-    server: {
-      port: 5173,
+export default defineConfig({
+  plugins: [react()],
+  // One origin for the site and the API: the session cookie is never sent to another site.
+  server: {
+    port: 3200,
+    strictPort: true,
+    host: 'localhost',
+    proxy: { '/api': API, '/socket.io': { target: API, ws: true } },
+  },
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom', 'mobx', 'mobx-react'],
+          antd: ['antd'],
+          charts: ['recharts'],
+        },
+      },
     },
-  };
+  },
 });

@@ -1,0 +1,227 @@
+.bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 32px;
+  padding-inline: 1vw;
+  margin-block: 8px 6px;
+}
+.view {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.view > span {
+  font-weight: 600;
+}
+.bar :global(.ant-segmented .ant-segmented-item) {
+  border-color: #d9d9d9;
+  border-radius: 6px;
+  font-size: 13.6px;
+}
+.view :global(.ant-segmented .ant-segmented-item-label) {
+  min-height: 30px;
+  padding-inline: 16px;
+}
+.kinds {
+  margin-inline-start: auto;
+}
+.kinds :global(.ant-segmented .ant-segmented-item-label) {
+  min-height: 24px;
+  padding-inline: 8px;
+}
+/* The bar that slides the two weeks, as in the original. */
+.narrow {
+  display: none;
+}
+
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 6 * 10px) / 7);
+  gap: 10px;
+  height: calc(100dvh - max(75px, 49px + 2 * var(--gutter)));
+  min-height: 430px;
+  padding: 4px 4px 6px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  min-width: 0;
+  min-height: 0;
+}
+.dayHead {
+  position: relative;
+  flex: none;
+  padding: 4px 0 5px;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.25;
+}
+.dayTitle {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: inherit;
+}
+button.dayTitle {
+  cursor: pointer;
+}
+.dayTitle > :first-child {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.dayTitle > :nth-child(2) {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+.isToday .dayTitle {
+  color: var(--primary);
+}
+.special {
+  display: block;
+  padding-inline: 4px;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.3vw;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: 12px;
+}
+.over .dayHead,
+.over .column {
+  border-color: var(--primary);
+  outline: 3px solid var(--primary);
+}
+.cards {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1vh;
+  min-height: 0;
+  padding: 8px 0.7vh 4px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.free {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  padding: 0.5vh 0;
+  border-block-start: 1px solid #eef2f7;
+  border-radius: var(--r1);
+  background: #fafbfc;
+  color: #000;
+  line-height: 1;
+}
+.free > :first-child {
+  font-size: 21px;
+  font-weight: 600;
+}
+.free > :last-child {
+  font-size: 11.5px;
+}
+.nobody {
+  padding: var(--s2);
+  color: var(--text-2);
+  font-size: var(--fs-s);
+  text-align: center;
+}
+.dayHere {
+  margin: 4px 0 0;
+}
+.picking {
+  position: fixed;
+  inset-block-end: 14px;
+  inset-inline: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 16px;
+  margin-inline: auto;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  box-shadow: var(--shadow-3);
+}
+:global([data-theme='dark']) .free {
+  background: #223030;
+  border-color: var(--line-soft);
+  color: var(--text);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .bar {
+    padding-inline: 0;
+    margin-block-start: 0;
+  }
+  .narrow {
+    display: block;
+  }
+  .kinds :global(.ant-segmented .ant-segmented-item-label),
+  .view :global(.ant-segmented .ant-segmented-item-label) {
+    min-height: 42px;
+  }
+  .bar :global(.ant-segmented .ant-segmented-item) {
+    font-size: 16px;
+  }
+  .board {
+    grid-auto-columns: minmax(200px, 1fr);
+    height: auto;
+    min-height: 60dvh;
+    scrollbar-width: auto;
+  }
+  .dayTitle {
+    min-height: var(--tap);
+  }
+  .special,
+  .free > :last-child,
+  .dayTitle > :first-child {
+    font-size: 14px;
+  }
+  .picking {
+    inset-block-end: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 700px) {
+  .bar > * {
+    width: 100%;
+    max-width: none;
+  }
+  .view > span {
+    display: none;
+  }
+  .board {
+    grid-auto-columns: min(82vw, 320px);
+    scroll-snap-type: inline proximity;
+  }
+  .day {
+    scroll-snap-align: start;
+  }
+}

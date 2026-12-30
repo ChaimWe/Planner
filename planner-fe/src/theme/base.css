@@ -1,0 +1,320 @@
+/* Element defaults only. Anything that belongs to one component lives in its own module. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--fs-m) / 1.5715 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+/* The original gives every span a medium weight. */
+:where(span):not(:where(strong, b, h1, h2, h3, th) *) {
+  font-weight: 500;
+}
+#root,
+.ant-app {
+  min-height: 100svh;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+h1 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--fs-l);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+h3,
+.card-title {
+  font-size: var(--fs-m);
+  font-weight: 600;
+  line-height: 1.35;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--primary-hover);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r1);
+}
+::selection {
+  background: var(--selected);
+  color: var(--text);
+}
+img,
+svg,
+video {
+  max-width: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--s2);
+  inset-inline-start: var(--s2);
+  z-index: 2000;
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+  color: var(--primary);
+  border-radius: var(--r1);
+  box-shadow: var(--shadow-2);
+  translate: 0 -200%;
+}
+.skip-link:focus {
+  translate: 0;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* antd: touch size, and nothing cut off on a phone */
+.ant-modal {
+  max-width: calc(100vw - 2 * var(--s3));
+}
+.ant-modal-body {
+  max-height: calc(100dvh - 220px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ant-table-wrapper .ant-table-cell {
+  font-size: var(--fs-m);
+}
+.ant-form-item-explain-error {
+  animation: shake var(--normal) var(--ease);
+}
+
+@keyframes shake {
+  25% {
+    translate: 4px 0;
+  }
+  60% {
+    translate: -3px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.plain-list {
+  padding: 0;
+  list-style: none;
+}
+.splash {
+  width: min(900px, 100%);
+  padding: var(--s7) var(--s4);
+  margin-inline: auto;
+}
+/* antd draws a 24px switch and small table icons. The area that answers a finger is 44px. */
+.ant-switch {
+  position: relative;
+}
+.ant-switch::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: -10px;
+}
+.ant-table-filter-trigger {
+  min-width: 28px;
+  min-height: 44px;
+}
+@media (max-width: 460px) {
+  .ant-segmented {
+    max-width: 100%;
+  }
+  .ant-segmented-group {
+    flex-wrap: wrap;
+  }
+}
+/* antd puts the letter counter below the box, outside the layout. */
+.ant-input-textarea-show-count {
+  margin-block-end: 24px;
+}
+.fill {
+  width: 100%;
+}
+.search-box {
+  max-width: 300px;
+}
+.pick-box {
+  min-width: 200px;
+}
+abbr[title] {
+  text-decoration: none;
+}
+/* antd measures growing text fields with a hidden copy in the body. After a turn of the phone it must not be wider than the page. */
+body > textarea[aria-hidden='true'] {
+  max-width: 100%;
+}
+/* The page behind an open window stays still. antd does this with a style tag that our content security policy refuses. */
+html:has(.ant-modal-wrap:not([style*='display: none'])),
+html:has(.ant-drawer-open) {
+  overflow: hidden;
+}
+html[data-scrolls]:has(.ant-modal-wrap:not([style*='display: none'])),
+html[data-scrolls]:has(.ant-drawer-open) {
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 1199px), (any-hover: none) {
+  .ant-btn {
+    min-height: var(--tap);
+  }
+}
+
+/* The switch between views: separate buttons, the chosen one filled. */
+.ant-segmented.ant-segmented {
+  padding: 0;
+  background: none;
+}
+.ant-segmented.ant-segmented .ant-segmented-group {
+  gap: var(--s2);
+}
+.ant-segmented.ant-segmented .ant-segmented-item {
+  border: var(--card-border);
+  border-radius: var(--r1);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+  transition: background-color var(--normal) ease;
+}
+.ant-segmented.ant-segmented .ant-segmented-item:hover:not(:has(input:checked)) {
+  background: var(--bg);
+  color: var(--text);
+}
+.ant-segmented.ant-segmented .ant-segmented-item::after {
+  content: none;
+}
+.ant-segmented.ant-segmented .ant-segmented-item:has(input:checked) {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.ant-segmented.ant-segmented .ant-segmented-item:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.ant-segmented.ant-segmented .ant-segmented-item-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 2px 10px;
+  line-height: 22px;
+}
+.ant-segmented.ant-segmented .ant-segmented-thumb {
+  display: none;
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .ant-segmented.ant-segmented .ant-segmented-item-label {
+    min-height: 42px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #d1d5db content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* The window of a shift: only its own framed panel, with the colour of the shift. */
+.bare .ant-modal-header {
+  margin: 0;
+}
+.bare .ant-modal-body {
+  max-height: 84dvh;
+  overflow: auto;
+}
+.bare .ant-modal-close {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+.bare [data-tour='task-modal'],
+[data-tour='day-tasks'] [data-tour='task-modal'] {
+  min-height: 0;
+  border: 1px solid var(--shift);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .bare .ant-modal-content {
+    padding: 44px 12px 12px;
+  }
+  .bare .ant-modal-close {
+    width: 44px;
+    height: 44px;
+  }
+}
+[data-contrast='high'] .ant-switch:not(.ant-switch-checked) {
+  background: #5f6a6a;
+}
+[data-theme='dark'][data-contrast='high'] .ant-switch:not(.ant-switch-checked) {
+  background: #a3aeae;
+}

@@ -1,0 +1,173 @@
+.all {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.fill {
+  flex: 1 1 0;
+}
+.group > h2 {
+  flex: none;
+  padding-inline-start: 0.3vw;
+  margin-block-end: 0.4vh;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.box {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 0.2vw;
+  overflow: hidden auto;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--r1);
+  box-shadow: var(--shadow-1);
+}
+.box > ul {
+  display: grid;
+  gap: 0.4vh;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding-inline: 7px;
+  border-radius: var(--r1);
+  cursor: pointer;
+}
+.row:hover {
+  background: rgb(38 191 191 / 10%);
+}
+/* The name takes the width it needs first; the shifts beside it take more lines. */
+.name {
+  flex: 1 0 auto;
+  max-width: 65%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+  text-align: start;
+}
+.crown {
+  flex: none;
+  font-size: 12px;
+}
+/* The card of a person on the assign pages, ready to be dragged. */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding-inline-start: 7px;
+  background: var(--surface);
+  border-radius: var(--r1);
+  box-shadow: 0 3px 4px rgb(0 0 0 / 11%);
+}
+.card > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.side {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 42%;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 400;
+}
+.away {
+  color: var(--danger);
+}
+.off {
+  opacity: 0.75;
+}
+.empty {
+  display: grid;
+  place-items: center;
+  width: 90%;
+  margin: 0.5vh auto;
+  padding: 6px;
+  border: 1px dashed #c0c0c0;
+  border-radius: 8px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.storage {
+  min-height: 48px;
+  padding: 10px;
+  margin-block: 1vh;
+}
+.reset {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--focus);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.search {
+  flex: none;
+  margin-block-end: 4px;
+}
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  color: var(--shift-ink);
+  font-size: 0.85rem;
+}
+.slot > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.slot > .time {
+  font-size: 11px;
+  font-weight: 400;
+}
+.drag {
+  flex: none;
+  font-size: 1rem;
+}
+.slotBox {
+  background: var(--shift);
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .row,
+  .card {
+    min-height: var(--tap);
+  }
+  .side {
+    font-size: 14px;
+  }
+  .reset {
+    min-height: var(--tap);
+    font-size: 16px;
+  }
+  .box {
+    max-height: none;
+  }
+}
+.storageList {
+  display: grid;
+  gap: 0.3vw;
+  max-height: 22dvh;
+  overflow: hidden auto;
+}

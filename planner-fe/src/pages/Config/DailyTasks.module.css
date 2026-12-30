@@ -1,0 +1,198 @@
+.save:focus-visible {
+  outline-color: currentcolor;
+}
+.muted {
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--fs-s);
+}
+.save {
+  min-height: var(--tap);
+  padding: 4px 15px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--shift);
+  color: var(--shift-ink);
+  cursor: pointer;
+}
+.save:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+.save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* The fixed tasks of a shift */
+.daily :global(.ant-modal-content) {
+  padding: 28px 16px 16px;
+  background: var(--bg);
+}
+.daily :global(.ant-modal-header) {
+  margin: 0;
+}
+.daily :global(.ant-modal-close) {
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  width: 24px;
+  height: 24px;
+}
+.daily :global(.ant-modal-body) {
+  max-height: 82dvh;
+}
+.dailyIn {
+  display: grid;
+  gap: 14px;
+}
+.dailyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: var(--shift);
+  color: var(--shift-ink);
+}
+.dailyHead strong {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.dailyHead span {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 22%);
+  font-weight: 700;
+}
+.dailyBody {
+  display: grid;
+  grid-template-columns: minmax(130px, 170px) minmax(0, 1fr);
+  gap: 16px;
+}
+.dayList {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.dayList button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: var(--tap);
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+.dayList button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.dayList button[aria-pressed='true'] {
+  background: var(--shift);
+  color: var(--shift-ink);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+}
+.dayList button:disabled {
+  background: var(--surface-3);
+  color: var(--faint);
+  cursor: not-allowed;
+}
+.dayList button span {
+  font-size: 12px;
+}
+.dayTasks {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 6%);
+}
+.dayTasks h3 {
+  padding-block-end: 10px;
+  margin-block-end: 12px;
+  border-block-end: 2px solid var(--line-soft);
+  font-size: 1.3rem;
+}
+.taskList {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  max-height: 40dvh;
+  overflow-y: auto;
+}
+.task {
+  display: flex;
+  align-items: center;
+  border-inline-start: 2px solid var(--primary);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.noTasks {
+  padding: 32px 8px;
+  color: var(--text-2);
+  text-align: center;
+}
+.addTask {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 12px;
+  margin-block-start: 12px;
+  border-block-start: 1px dashed var(--line-strong);
+}
+.addTask button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line-soft);
+  color: var(--text);
+  font-size: 17px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+  cursor: pointer;
+}
+.addTask button:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.dailyFoot .save {
+  min-height: 46px;
+  padding-inline: 32px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .muted {
+    font-size: var(--fs-s);
+  }
+  .daily :global(.ant-modal-content) {
+    padding-block-start: 48px;
+  }
+  .daily :global(.ant-modal-close) {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 700px) {
+  .dailyBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dayList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,15 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  padding: var(--s7) var(--s4);
+  text-align: center;
+}
+.empty svg {
+  font-size: 40px;
+  color: var(--accent);
+}
+.empty p {
+  max-width: 46ch;
+  color: var(--text-2);
+}

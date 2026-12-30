@@ -1,0 +1,38 @@
+.ghost {
+  width: fit-content;
+  padding: var(--s1) var(--s3);
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--r2);
+  box-shadow: var(--shadow-3);
+  font-weight: 500;
+  cursor: grabbing;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.3vh 8px;
+  border: 0;
+  border-radius: var(--r2);
+  background: none;
+  text-align: start;
+  cursor: grab;
+  touch-action: manipulation;
+  transition: background-color var(--fast) var(--ease);
+}
+.pick:hover:not(:disabled) {
+  background: rgb(38 191 191 / 10%);
+}
+.pick:disabled {
+  cursor: not-allowed;
+  color: var(--text-2);
+}
+.held {
+  box-shadow: 0 0 0 2px var(--focus);
+}
+.dragging {
+  opacity: 0.45;
+}

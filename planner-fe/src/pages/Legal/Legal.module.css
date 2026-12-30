@@ -1,0 +1,73 @@
+.center {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--s5);
+  min-height: 100svh;
+  padding: var(--s5) var(--s4);
+}
+.box {
+  display: grid;
+  gap: var(--s4);
+  width: min(640px, 100%);
+  padding: var(--s6);
+  background: var(--surface);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-2);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--fs-s);
+}
+.muted {
+  color: var(--text-2);
+}
+.text {
+  display: grid;
+  gap: var(--s4);
+  max-width: 72ch;
+}
+.text h2 {
+  padding-block-start: var(--s3);
+}
+.text ul {
+  display: grid;
+  gap: var(--s2);
+  padding-inline-start: var(--s5);
+}
+.text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.text th,
+.text td {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.scroll {
+  overflow-x: auto;
+}
+.public {
+  width: min(900px, 100%);
+  margin-inline: auto;
+  padding: var(--s5) var(--s4) var(--s7);
+}
+.check {
+  min-height: var(--tap);
+  align-items: center;
+}
+@media (max-width: 500px) {
+  .box {
+    padding: var(--s5) var(--s4);
+  }
+}
+.center > :global(.ant-result) {
+  padding-inline: 0;
+}

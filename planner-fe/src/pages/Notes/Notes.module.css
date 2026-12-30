@@ -1,0 +1,9 @@
+.picker {
+  max-width: 340px;
+  padding-block-end: var(--s4);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: var(--s3);
+}

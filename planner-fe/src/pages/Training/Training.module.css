@@ -1,0 +1,62 @@
+/* The learning window of the original: a grey list of the parts on the right, the film beside it. */
+.learn {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  overflow: hidden;
+  min-height: 80dvh;
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.parts {
+  padding: 2vh 24px;
+  background: color-mix(in srgb, var(--text) 28%, var(--surface));
+}
+.learnTitle {
+  padding-block-end: 8px;
+  margin-block-end: 12px;
+  border-block-end: 1px solid var(--line);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+.clips {
+  display: grid;
+  gap: 8px;
+}
+.clip {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--r1);
+  background: none;
+  font-size: 1.2rem;
+  text-align: start;
+  cursor: pointer;
+}
+.clip:hover {
+  text-shadow:
+    0 2px 4px rgb(0 0 0 / 20%),
+    0 6px 12px rgb(0 0 0 / 30%);
+}
+.clip[aria-current='true'] {
+  background: var(--text-2);
+  color: var(--surface);
+}
+.learn > :last-child {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 24px 3.5vh;
+}
+.learn video {
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+}
+@media (max-width: 800px) {
+  .learn {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}

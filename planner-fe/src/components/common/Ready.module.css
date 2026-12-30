@@ -1,0 +1,8 @@
+.reveal {
+  animation: reveal var(--normal) var(--ease);
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}

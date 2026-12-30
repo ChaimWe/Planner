@@ -1,0 +1,29 @@
+.muted {
+  color: var(--text-2);
+}
+/* The small window of the desktop program: a white bar that stays, and one framed card for a shift. */
+.compact {
+  display: grid;
+  align-content: start;
+  gap: 2vh;
+  min-height: 100svh;
+  padding: 0 12px 12px;
+  background: var(--surface);
+}
+.compactHead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 15vh;
+  background: var(--surface);
+}
+.compactHead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--focus);
+}

@@ -1,0 +1,252 @@
+/* The shared table of the original: grey heads, the group and the shift in their colours, thin dark lines. */
+.head {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding-inline: 20px;
+}
+.range {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 46%;
+  font-size: 25px;
+}
+.range button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  cursor: pointer;
+}
+.range button:hover {
+  color: var(--primary);
+}
+.range :global(.anticon) {
+  font-size: 30px;
+}
+.pick.pick {
+  height: 48px;
+  min-width: 10vw;
+}
+.pick.pick :global(.ant-select-selection-item) {
+  font-size: 30px;
+  line-height: 48px;
+  text-align: center;
+}
+.pick.pick :global(.ant-select-arrow) {
+  font-size: 18px;
+}
+
+.scroll {
+  max-height: 72vh;
+  margin-block-start: 6px;
+  overflow: auto;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--surface);
+  overscroll-behavior-x: contain;
+}
+.scroll,
+.shot {
+  --edge: rgb(0 0 0);
+}
+:global([data-theme='dark']) :is(.scroll, .shot) {
+  --edge: var(--line);
+}
+.table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.shot {
+  background: var(--surface);
+}
+.table th,
+.table td {
+  padding: 0;
+  border-block-end: 1px solid var(--edge);
+  border-inline-end: 1px solid var(--edge);
+  text-align: center;
+}
+.table :is(th, td):last-child {
+  border-inline-end: 0;
+}
+.table tbody:last-child tr:last-child > *,
+.table tbody:last-child .group {
+  border-block-end: 0;
+}
+.table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  height: 8vh;
+  background: var(--head-2);
+  color: var(--on-head);
+  font-weight: 700;
+}
+.table thead th.corner {
+  z-index: 3;
+  width: 72px;
+  background: var(--head-1);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.date {
+  display: grid;
+  place-items: center;
+  min-height: 4vh;
+  border-block-end: 1px solid var(--edge);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.weekday {
+  display: grid;
+  place-items: center;
+  min-height: 4vh;
+  font-size: 21px;
+  line-height: 1.2;
+}
+.special {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.today .weekday {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.group {
+  padding: 4px !important;
+  background: var(--group);
+  color: var(--on-head);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.shift {
+  padding: 4px 2px !important;
+  background: var(--shift);
+  color: var(--shift-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 58px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.table tr {
+  height: 58px;
+}
+.cell > span {
+  font-weight: 500;
+}
+button.cell {
+  cursor: pointer;
+}
+button.cell:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.off {
+  background: color-mix(in srgb, var(--text) 9%, var(--surface));
+}
+.none {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 10px;
+}
+.foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.dark.dark:not(:disabled) {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+.dark.dark:not(:disabled):hover {
+  background: rgb(0 0 0 / 75%);
+}
+:global([data-theme='dark']) .dark.dark:not(:disabled) {
+  border-color: var(--line);
+}
+
+.pop {
+  display: grid;
+  gap: 12px;
+  width: min(290px, 80vw);
+}
+.muted {
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.option {
+  display: grid;
+  line-height: 1.3;
+}
+.part {
+  color: var(--warning);
+}
+
+@media (max-width: 1199px), (any-hover: none) {
+  .scroll {
+    max-height: none;
+  }
+  .head {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    min-height: 0;
+    padding-inline: 0;
+  }
+  .range {
+    gap: 8px;
+    width: auto;
+    font-size: 20px;
+  }
+  .range button {
+    min-width: 44px;
+  }
+  .range :global(.anticon) {
+    font-size: 22px;
+  }
+  .pick.pick :global(.ant-select-selection-item) {
+    font-size: 22px;
+  }
+  .foot > div {
+    gap: 8px;
+  }
+  .special,
+  .shift,
+  .none {
+    font-size: 13px;
+  }
+}

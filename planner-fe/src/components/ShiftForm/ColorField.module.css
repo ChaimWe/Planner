@@ -1,0 +1,85 @@
+.swatch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.swatch:hover {
+  border-color: var(--primary);
+}
+.swatch > span {
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--shift);
+}
+.colorPanel {
+  display: grid;
+  gap: 8px;
+  width: 212px;
+  max-height: min(480px, 74dvh);
+  overflow: auto;
+}
+.colorLabel {
+  display: block;
+  margin-block-end: 4px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px;
+}
+.swatches button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--shift);
+  cursor: pointer;
+}
+.swatches button:hover {
+  border-color: var(--primary);
+}
+.swatches button[aria-pressed='true'] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.own {
+  padding: 5px 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--line-soft);
+  background: none;
+  color: var(--text-2);
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.colorSave {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--line-soft);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .swatches button {
+    width: 44px;
+    height: 44px;
+  }
+  .swatch > span {
+    width: 36px;
+    height: 36px;
+  }
+  .own {
+    min-height: 44px;
+  }
+}

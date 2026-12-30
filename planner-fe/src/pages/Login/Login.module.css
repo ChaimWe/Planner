@@ -1,0 +1,59 @@
+.sub {
+  font-size: clamp(1.1rem, 1.9vw, 1.8em);
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+.lead {
+  color: var(--text-2);
+  text-align: center;
+}
+.main:global(.ant-btn) {
+  justify-self: center;
+  width: 70%;
+  min-height: 5vh;
+  height: auto;
+  border: 0;
+  border-radius: 10px;
+  background: var(--entry);
+  color: var(--on-primary);
+}
+.main:global(.ant-btn):hover {
+  background: color-mix(in srgb, var(--entry) 88%, #000) !important;
+  color: var(--on-primary) !important;
+}
+.people {
+  display: grid;
+  grid-auto-rows: max-content;
+  max-height: 48dvh;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 16px;
+  border: 0;
+  border-block-end: 1px solid var(--line-soft);
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+.person:hover {
+  background: var(--surface-2);
+}
+.person small {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+@media (max-width: 900px) {
+  .main:global(.ant-btn) {
+    width: 100%;
+    min-height: var(--tap);
+  }
+}

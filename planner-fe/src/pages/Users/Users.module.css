@@ -1,0 +1,181 @@
+/* As in the original: three buttons, a white table, and the archive and add buttons under it. */
+.page {
+  padding-inline: 1.9vw 3vw;
+  padding-block-start: calc(3vh - 6px);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-block-end: 24px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.search {
+  width: 220px;
+  margin-inline-end: auto;
+}
+.table {
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 8%),
+    0 4px 12px rgb(0 0 0 / 5%);
+}
+.table :global(.ant-table-thead > tr > th) {
+  font-weight: 400;
+}
+.table :global(.ant-table-filter-trigger),
+.table :global(.ant-table-column-sorter) {
+  color: var(--faint);
+}
+.table :global(.ant-table-tbody > tr > td.ant-table-column-sort) {
+  background: none;
+}
+.table :global(.ant-table-thead > tr > th.ant-table-column-sort) {
+  background: var(--surface-3);
+}
+.table :global(.ant-table-cell) {
+  padding-inline: 12px !important;
+}
+.next {
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 16px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 12.8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag {
+  padding: 1px 12px;
+  border: 1px solid color-mix(in srgb, var(--success) 45%, var(--surface));
+  border-radius: 20px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+}
+button.tag {
+  cursor: pointer;
+}
+button.tag:hover {
+  border-color: currentcolor;
+}
+.tagOff {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--surface));
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.actions {
+  display: flex;
+  gap: 6px;
+}
+.actions :global(.ant-btn) {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: none;
+}
+.actions :global(.ant-btn:hover) {
+  background: var(--primary-hover) !important;
+  color: var(--on-primary) !important;
+}
+.actions :global(.ant-btn-dangerous),
+.actions :global(.ant-btn-dangerous:hover) {
+  background: var(--danger) !important;
+  color: var(--surface) !important;
+}
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-block: 24px 8px;
+}
+.cards {
+  display: grid;
+  gap: var(--s3);
+}
+.card {
+  padding: var(--s4);
+  background: var(--surface);
+  border-radius: var(--r2);
+  box-shadow: var(--shadow-1);
+}
+.card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--s3);
+  padding-block: var(--s2);
+}
+.card dt {
+  color: var(--text-2);
+}
+.muted {
+  color: var(--text-2);
+}
+.form {
+  display: grid;
+  gap: var(--s4);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--s1);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--fs-s);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .page {
+    padding: 0;
+  }
+  .search {
+    width: min(300px, 100%);
+  }
+  .tag,
+  .pill {
+    font-size: var(--fs-s);
+  }
+  button.tag {
+    min-height: var(--tap);
+    padding-inline: 16px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .actions :global(.ant-btn) {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 460px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}

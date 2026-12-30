@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+backups/
+public/
+package-lock.json
+# Prose; its tables and lines are kept as written
+*.md
+# A separate copy of the original project
+Planner-git/

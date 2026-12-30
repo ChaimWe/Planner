@@ -1,0 +1,199 @@
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 8%),
+    0 4px 12px rgb(0 0 0 / 5%);
+  transition: box-shadow var(--normal) ease;
+}
+.card:hover {
+  box-shadow:
+    0 4px 12px rgb(0 0 0 / 10%),
+    0 8px 24px rgb(0 0 0 / 8%);
+}
+.save:focus-visible {
+  outline-color: currentcolor;
+}
+.muted {
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.edit:hover {
+  box-shadow:
+    0 4px 12px rgb(0 0 0 / 10%),
+    0 8px 24px rgb(0 0 0 / 8%);
+}
+.editHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--shift);
+  color: var(--shift-ink);
+}
+.editHead > :global(.anticon) {
+  font-size: 20.8px;
+}
+.editHead > div {
+  flex: 1;
+  min-width: 0;
+}
+.editHead h2 {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.editHead span:not([class]) {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.editHead strong {
+  min-width: 36px;
+  font-size: 13.6px;
+  text-align: center;
+}
+.editBody {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.type {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 12px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.small {
+  font-size: 11.2px;
+  font-weight: 500;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.line > :global(.ant-input-affix-wrapper) {
+  flex: 1;
+  margin-inline-start: 6px;
+}
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.timeInput {
+  width: 76px;
+  padding-inline: 6px;
+}
+.staff {
+  width: 82px;
+}
+.staff > :global(.ant-input-number) {
+  width: 100%;
+}
+.fullDay {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text);
+  cursor: pointer;
+}
+.fullDay[aria-pressed='true'] {
+  background: var(--shift);
+  color: var(--shift-ink);
+}
+.dayPick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dayPick button {
+  min-width: 28px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--faint);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: scale var(--fast) ease;
+}
+.dayPick button:hover:not(:disabled) {
+  scale: 1.05;
+}
+.dayPick button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--shift) 13%, var(--surface));
+  border-color: var(--shift);
+  color: var(--text);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--fs-s);
+}
+.editFoot {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--surface-3);
+  border-block-start: 1px solid var(--line-soft);
+}
+.editFoot button {
+  min-width: 100px;
+}
+.save {
+  min-height: var(--tap);
+  padding: 4px 15px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--shift);
+  color: var(--shift-ink);
+  cursor: pointer;
+}
+.save:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+.save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .card {
+    max-width: none;
+  }
+  .type,
+  .small,
+  .muted {
+    font-size: var(--fs-s);
+  }
+  .dayPick button {
+    min-width: 40px;
+    min-height: 44px;
+  }
+  .timeInput {
+    width: 96px;
+  }
+  .staff {
+    width: 110px;
+  }
+}

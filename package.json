@@ -6,15 +6,33 @@
     "node": ">=22"
   },
   "scripts": {
-    "setup": "node scripts/board/cli.mjs setup",
-    "postsetup": "node scripts/skills/cli.mjs",
-    "skills": "node scripts/skills/cli.mjs",
-    "today": "node scripts/board/cli.mjs today",
-    "board": "node scripts/board/cli.mjs board",
-    "take": "node scripts/board/cli.mjs take",
-    "submit": "node scripts/board/cli.mjs submit",
-    "release": "node scripts/board/cli.mjs release",
-    "check": "node scripts/board/cli.mjs check",
-    "test": "node --test \"scripts/**/*.test.mjs\""
+    "setup": "npm install && npm --prefix planner-be install && npm --prefix planner-fe install",
+    "start": "node tools/start.mjs",
+    "reset-data": "node tools/start.mjs --reset-data",
+    "typecheck:be": "npm --prefix planner-be run typecheck",
+    "typecheck:fe": "npm --prefix planner-fe run typecheck",
+    "test:be": "npm --prefix planner-be test",
+    "test:fe": "npm --prefix planner-fe test",
+    "build": "npm --prefix planner-fe run build",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "licenses": "node tools/check-licenses.mjs",
+    "backup": "node tools/backup.mjs",
+    "restore": "node tools/backup.mjs --restore",
+    "verify": "node tools/verify.mjs"
+  },
+  "dependencies": {
+    "mongodb-memory-server-core": "^10.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "~3.10",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.79.0"
   }
 }

@@ -1,0 +1,333 @@
+/* The rail and the side panel are 60px and 310px wide, white, with one round corner each, as in the original. */
+.shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 100svh;
+}
+.rail {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: var(--rail);
+  height: 100dvh;
+  padding: 1vw min(0.5vw, 8px);
+  overflow: hidden auto;
+  background: var(--surface);
+  border: var(--card-border);
+  border-end-end-radius: 0;
+  border-start-end-radius: var(--r-panel);
+  scrollbar-width: none;
+  transition: width var(--fast) var(--ease);
+}
+.railOpen {
+  width: var(--rail-open);
+}
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.logoText {
+  background: linear-gradient(90deg, #34a853 0%, #4285f4 34%, #fbbc05 68%, #ea4335 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font:
+    700 18px 'Bahnschrift',
+    'Arial Black',
+    'Segoe UI Black',
+    sans-serif;
+  letter-spacing: 0.04em;
+  direction: ltr;
+}
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 12px 6px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.bottom {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0.7rem 6px 0.4rem;
+  margin-block-start: auto;
+  border-block-start: 1px solid rgb(0 0 0 / 10%);
+}
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--nav);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--fast) ease,
+    color var(--fast) ease;
+}
+.item svg {
+  flex: none;
+  font-size: 20px;
+}
+.item > span:not([class]) {
+  display: inline-flex;
+}
+.item:hover {
+  background: rgb(38 191 191 / 10%);
+  color: var(--primary);
+}
+.current,
+.item.current {
+  color: var(--primary);
+}
+.railOpen .logo,
+.railOpen .item {
+  justify-content: flex-start;
+}
+.railOpen .logo {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  padding-inline-start: 0.5rem;
+}
+.railOpen .item {
+  padding-inline-start: 0.3rem;
+}
+.face > span:first-child {
+  width: 32px;
+  height: 32px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: var(--gutter);
+}
+.main > main {
+  flex: 1;
+  min-width: 0;
+}
+.side {
+  position: relative;
+  width: var(--tools);
+  transition: width var(--fast) var(--ease);
+}
+.panel {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100dvh;
+  padding: 1vw;
+  padding-inline-start: calc(1vw + 7px);
+  overflow: hidden auto;
+  background: var(--surface);
+  border: var(--card-border);
+  border-start-start-radius: var(--r-panel);
+  scrollbar-width: none;
+}
+.sideClosed {
+  width: 24px;
+}
+.sideClosed .panel {
+  padding: 0;
+  overflow: hidden;
+  border-start-start-radius: 14px;
+}
+.toggle {
+  position: sticky;
+  inset-block-start: calc(50dvh - 11px);
+  z-index: 21;
+  display: block;
+  width: 0;
+  height: 0;
+}
+.toggle button {
+  position: absolute;
+  inset-inline-start: -11px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: var(--card-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: rgb(89 89 89);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+}
+.toggle button::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.toggle button:hover {
+  color: var(--primary);
+}
+.toggle svg {
+  font-size: 14px;
+}
+:global([data-theme='dark']) .toggle button {
+  color: var(--text);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--s4);
+  padding: var(--s4);
+  font-size: var(--fs-m);
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--focus);
+}
+.bottomNav {
+  display: none;
+}
+
+.menu {
+  display: grid;
+  min-width: 220px;
+}
+.menuTitle {
+  padding: 5px 12px;
+  border-radius: var(--r1);
+  background: rgb(221 233 248);
+  color: #000;
+  font-weight: 700;
+}
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menuItem:hover {
+  background: rgb(0 0 0 / 4%);
+  color: var(--text);
+}
+.menuItem svg {
+  flex: none;
+}
+.menuItem.current,
+.menuItem[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--text);
+}
+.rule {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--line-soft);
+}
+
+@media (max-width: 1199px) {
+  .shell {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .side {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .shell {
+    display: block;
+    padding-block-end: calc(68px + env(safe-area-inset-bottom));
+  }
+  .rail {
+    display: none;
+  }
+  .main {
+    min-height: 0;
+    padding: var(--s3);
+  }
+  .bottomNav {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 30;
+    display: flex;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-block-start: var(--card-border);
+  }
+  .bottomNav .item {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    min-height: 56px;
+    font-size: 12px;
+  }
+}
+@media print {
+  .rail,
+  .side,
+  .bottomNav,
+  .links {
+    display: none;
+  }
+}
+.held {
+  position: fixed;
+  inset-block-end: var(--s5);
+  inset-inline: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: fit-content;
+  max-width: calc(100vw - 2 * var(--s3));
+  padding: var(--s2) var(--s4);
+  margin-inline: auto;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--r2);
+  box-shadow: var(--shadow-3);
+}
+@media (max-width: 700px) {
+  .held {
+    inset-block-end: calc(76px + env(safe-area-inset-bottom));
+  }
+}

@@ -1,0 +1,7 @@
+.panel {
+  padding: var(--s4);
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--r1);
+  box-shadow: var(--shadow-1);
+}

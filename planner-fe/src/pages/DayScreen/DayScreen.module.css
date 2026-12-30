@@ -1,0 +1,281 @@
+.create {
+  border: var(--card-border);
+  border-radius: var(--r1);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  padding-block: var(--s2);
+}
+.bar > :global(.nav-narrow) {
+  display: none;
+}
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-inline: 17px;
+}
+.head h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.head h2 span {
+  font-size: 17px;
+  font-weight: 400;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.black.black {
+  background: #000000;
+  color: #ffffff;
+}
+.black.black:hover {
+  background: #333333;
+  color: #ffffff;
+}
+
+/* The week of the original: a pale blue board with big day numbers. */
+.week {
+  --track: #e6eef8;
+  --thumb: #c8d5e7;
+  --rule: #dddddd;
+  height: calc(100dvh - max(205px, 183px + var(--gutter)));
+  min-height: 420px;
+  overflow: auto;
+  background: #f7faff;
+  border-radius: 15px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  position: relative;
+}
+:global([data-theme='dark']) .week {
+  --track: var(--surface-2);
+  --thumb: var(--line);
+  --rule: var(--line-soft);
+  background: var(--surface-3);
+}
+.week::-webkit-scrollbar {
+  width: 17px;
+}
+.week::-webkit-scrollbar-track {
+  background: var(--track);
+}
+.week::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 10px;
+  background: var(--thumb);
+}
+.weekHead,
+.weekBody {
+  display: grid;
+  grid-template-columns: 58px repeat(7, minmax(110px, 1fr));
+  min-width: 830px;
+}
+.weekHead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  background: inherit;
+  border-block-end: 2px solid var(--rule);
+}
+.weekHead > div {
+  color: var(--text-2);
+  font-size: 1.2em;
+  line-height: 1.4;
+  text-align: center;
+}
+.weekHead b {
+  display: block;
+  font-size: 2.1em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.weekHead .today {
+  color: var(--danger);
+}
+.weekBody {
+  height: 768px;
+}
+.hours {
+  display: grid;
+  grid-template-rows: repeat(24, 1fr);
+}
+.hours span {
+  padding-inline: 5px;
+  border-block-end: 1px solid var(--rule);
+  font-size: 0.93em;
+  text-align: start;
+}
+.column {
+  position: relative;
+  background: linear-gradient(var(--rule) 0 1px, transparent 1px) 0 -1px / 100% calc(100% / 24);
+  border-inline-start: 1px solid var(--rule);
+}
+.event {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 24px;
+  padding: 2px 5px;
+  overflow: hidden;
+  border: 1px solid var(--surface);
+  border-radius: 5px;
+  background: var(--shift);
+  color: var(--shift-ink);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: start;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  cursor: pointer;
+}
+.event:hover,
+.event:focus-visible {
+  z-index: 2;
+  min-width: 60%;
+  height: auto !important;
+  min-height: 90px !important;
+}
+.event > span:first-child {
+  font-size: 0.8em;
+}
+.event strong {
+  flex: none;
+  max-width: 100%;
+  font-size: 14px;
+}
+/* How a name is written, so that it is seen whole: hooks/useFitNames.ts chooses. On its side, the name comes before the hours. */
+.event[data-fit='small'] {
+  padding-inline: 2px;
+}
+.event[data-fit='small'] strong {
+  font-size: 12px;
+  line-height: 15px;
+}
+.event[data-fit='line'] {
+  flex-flow: row wrap;
+  gap: 0 6px;
+  padding-block: 0;
+}
+.event[data-fit='line'] strong {
+  order: -1;
+  font-size: 12px;
+  line-height: 13px;
+}
+.event[data-fit^='up'] > span:first-child {
+  display: none;
+}
+.event[data-fit^='up'] {
+  padding: 5px 1px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.event[data-fit^='up'] strong {
+  order: -1;
+  max-width: none;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.event[data-fit='upSmall'] strong {
+  font-size: 12px;
+  line-height: 15px;
+}
+.event[data-grown] {
+  background:
+    linear-gradient(color-mix(in srgb, var(--shift-ink) 45%, transparent) 0 0) left top / 3px var(--own) no-repeat,
+    var(--shift);
+}
+.event[data-fit^='up']:is(:hover, :focus-visible) {
+  writing-mode: horizontal-tb;
+  rotate: none;
+}
+.event[data-fit^='up']:is(:hover, :focus-visible) strong {
+  order: 0;
+  white-space: normal;
+}
+.event[data-fit^='up']:is(:hover, :focus-visible) > span:first-child {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: var(--s3);
+}
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--s1);
+  padding: var(--s2) var(--s3);
+  background: var(--surface);
+  border: 1px solid gainsboro;
+  border-inline-start: 6px solid var(--shift);
+  border-radius: 10px;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+.card:hover {
+  background: var(--surface-3);
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.muted {
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.none {
+  color: var(--warning);
+}
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.person {
+  display: grid;
+  padding: var(--s2) var(--s3);
+  background: var(--surface);
+  border: 1px solid gainsboro;
+  border-radius: 10px;
+}
+:global([data-theme='dark']) :is(.card, .person) {
+  border-block-color: var(--line);
+  border-inline-end-color: var(--line);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .bar {
+    justify-content: space-between;
+  }
+  .bar > :global(.nav-narrow) {
+    display: block;
+  }
+  .tools {
+    gap: var(--s2);
+  }
+  .weekBody {
+    height: calc(24 * var(--tap));
+  }
+  .event {
+    min-height: var(--tap);
+  }
+  .event > span:first-child {
+    font-size: 13px;
+  }
+}

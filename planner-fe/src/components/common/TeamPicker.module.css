@@ -1,0 +1,33 @@
+.box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: var(--tools-in);
+  max-width: 100%;
+  min-height: 24px;
+  margin-block: 12px 2px;
+  padding-inline: 8px;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--r1);
+  box-shadow: var(--shadow-1);
+}
+.box > svg {
+  flex: none;
+}
+.box > :last-child {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  text-align: center;
+}
+.box.box :global(.ant-select) :global(.ant-select-selection-item) {
+  font-weight: 700;
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .box {
+    width: 100%;
+    min-height: var(--tap);
+    margin-block-start: 0;
+  }
+}

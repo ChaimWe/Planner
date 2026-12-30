@@ -1,0 +1,253 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1vw;
+  padding-block-start: 3vh;
+}
+.card {
+  display: grid;
+  border: var(--card-border);
+  align-content: start;
+  gap: var(--s2);
+  padding: var(--s4);
+  background: var(--surface);
+  border-radius: var(--r2);
+  box-shadow: var(--shadow-1);
+  overflow-wrap: anywhere;
+}
+.card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--s3);
+}
+.card dt {
+  color: var(--text-2);
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.muted {
+  color: var(--text-2);
+}
+.quote {
+  padding: var(--s3);
+  background: var(--surface-2);
+  border-radius: var(--r1);
+}
+.form {
+  display: grid;
+  gap: var(--s4);
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--s1);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--fs-s);
+}
+.person {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s3);
+  background: var(--surface-2);
+  border-radius: var(--r2);
+}
+.status {
+  padding: 2px var(--s2);
+  border-radius: var(--r1);
+  font-size: var(--fs-s);
+}
+.progress {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.confirm {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.canceled {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+/* As in the original: large text tabs, and a white panel with a list and round buttons on top. */
+.page {
+  padding-inline: 0;
+}
+.tabs > :global(.ant-tabs-nav) {
+  margin: 0;
+}
+.tabs > :global(.ant-tabs-nav)::before {
+  border: 0;
+}
+.tabs > :global(.ant-tabs-nav .ant-tabs-tab) {
+  padding: 6px 0 8px;
+  margin: 0 0 0 32px !important;
+  font-size: 22px;
+  font-weight: 700;
+}
+.panel {
+  min-height: 82.5vh;
+  padding: 2vh 2.5vw 24px;
+  margin: 2vh 1.5vw 0;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.grid {
+  margin-inline: 1.5vw;
+}
+.panel .grid {
+  margin-inline: 0;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-block-end: 3vh;
+}
+.top > div {
+  margin: 0;
+}
+.pick {
+  width: 200px;
+}
+@media (max-width: 460px) {
+  .top {
+    flex-wrap: wrap;
+  }
+}
+.round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--shift);
+  color: var(--shift-ink);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: filter var(--fast) ease;
+}
+.round:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+.round:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.round[aria-pressed='true'] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.facts {
+  padding-inline: 6vw;
+  margin-block-end: 2vh;
+}
+.facts dt {
+  margin-block-start: 2vh;
+  font-size: large;
+  font-weight: 700;
+}
+.facts dt:first-child {
+  margin-block-start: 0;
+}
+.facts dd {
+  margin-block-start: 1vh;
+}
+.named {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r1);
+  background: var(--shift);
+}
+.table {
+  margin-inline: 5vw;
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--line-soft);
+}
+.icons {
+  display: flex;
+  gap: 4px;
+}
+.statusDot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-s);
+}
+.statusDot i {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+}
+.statusDot .progress {
+  background: var(--warning);
+}
+.statusDot .confirm {
+  background: var(--success);
+}
+.statusDot .canceled {
+  background: var(--danger);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .tabs > :global(.ant-tabs-nav .ant-tabs-tab) {
+    min-height: var(--tap);
+    margin: 0 0 0 20px !important;
+    font-size: var(--fs-l);
+  }
+  .panel {
+    min-height: 0;
+    padding: 16px;
+    margin-inline: 0;
+  }
+  .round {
+    width: 44px;
+    height: 44px;
+  }
+  .facts {
+    padding-inline: 0;
+  }
+  .table {
+    margin-inline: 0;
+  }
+  .grid {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 460px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}

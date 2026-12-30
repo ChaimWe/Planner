@@ -1,0 +1,71 @@
+.special {
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.horizon {
+  display: grid;
+  gap: 0.6vh;
+  margin-block-start: 15px;
+}
+.row {
+  display: grid;
+  grid-template-columns: max(6.5vw, 92px) minmax(0, 1fr);
+  gap: 0.5vw;
+  height: max(16vh, 130px);
+}
+.rowDay {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid gainsboro;
+  border-start-start-radius: 12px;
+  border-end-start-radius: 12px;
+}
+.slots {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 10px;
+  overflow: auto hidden;
+  background: var(--surface);
+  border: 1px solid gainsboro;
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
+}
+.slots > article {
+  width: 130px;
+  max-height: 100%;
+}
+:global([data-theme='dark']) :is(.rowDay, .slots) {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  /* An hour is a full touch target where there is no mouse. */
+  .horizon {
+    margin-block: 8px 0;
+  }
+  .row {
+    height: auto;
+  }
+  .slots {
+    align-items: flex-start;
+  }
+  .slots > article {
+    width: 190px;
+  }
+}
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .rowDay,
+  .slots {
+    border-radius: var(--r1);
+  }
+  .slots {
+    flex-direction: column;
+  }
+  .slots > article {
+    width: 100%;
+  }
+}

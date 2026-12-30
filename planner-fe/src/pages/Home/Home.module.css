@@ -1,0 +1,422 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding-inline-start: 8px;
+  margin-block: 8px 0;
+}
+.bar > :global(.nav-narrow) {
+  display: none;
+}
+.mine {
+  min-height: 28px;
+  padding: 2px 10px;
+  border: var(--card-border);
+  border-radius: var(--r1);
+  background: var(--surface);
+  color: inherit;
+  line-height: 22px;
+  cursor: pointer;
+}
+.mine[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.special {
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.hint {
+  padding: var(--s4);
+  color: var(--text-2);
+  text-align: center;
+}
+/* The week: seven white cards side by side, 24 hours from top to bottom without scrolling. */
+.week {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--day-min, 100px), 1fr);
+  gap: 12px;
+  height: calc(100dvh - max(67px, 51px + var(--gutter)) - var(--over, 0px));
+  min-height: 440px;
+  padding: 4px 6px 6px;
+  margin-block: 15px calc(-1 * var(--gutter));
+  overflow: auto hidden;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--r1);
+  box-shadow: var(--shadow-1);
+}
+.hours {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: linear-gradient(var(--line-soft) 0 1px, transparent 1px) 0 0 / 100% calc(100% / 24);
+  border-block-start: 1px solid var(--line-soft);
+  border-radius: 0 0 var(--r1) var(--r1);
+}
+.label2 {
+  position: absolute;
+  inset-inline-start: 1px;
+  width: 13px;
+  padding-block-start: 1px;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 11px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  text-align: end;
+  pointer-events: none;
+}
+.event {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  min-height: 30px;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--shift);
+  color: var(--shift-ink);
+  text-align: start;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  cursor: pointer;
+  interpolate-size: allow-keywords;
+  transition:
+    left 0.2s ease,
+    width 0.2s ease,
+    scale 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.event strong {
+  flex: none;
+  max-width: 100%;
+  padding: 2px 4px;
+  overflow: hidden;
+  line-height: 22px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.time {
+  flex: none;
+  max-width: 100%;
+  padding: 2px 4px;
+  margin-inline-start: 4px;
+  border-radius: 2px;
+  background: rgb(0 0 0 / 10%);
+  font-size: 10.5px;
+  line-height: 16.5px;
+}
+.users {
+  padding: 0 4px;
+  margin-block-start: 2px;
+  font-size: 9.8px;
+  font-weight: 400;
+  line-height: 15.4px;
+}
+/* How a name is written, so that it is seen whole: hooks/useFitNames.ts chooses. */
+.event:is([data-fit='wrap'], [data-fit='small']) {
+  padding-inline: 2px;
+}
+.event:is([data-fit='wrap'], [data-fit='small']) strong {
+  padding: 2px;
+  line-height: 17px;
+  white-space: normal;
+}
+.event[data-fit='small'] strong {
+  padding: 1px 0;
+  font-size: 12px;
+  line-height: 13px;
+}
+.event[data-fit^='up'] {
+  padding-inline: 1px;
+}
+.event[data-fit^='up'] strong {
+  padding: 4px 0;
+  overflow: visible;
+  line-height: 20px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.event[data-fit='upSmall'] strong {
+  padding: 2px 0;
+  font-size: 12px;
+  line-height: 14px;
+}
+.event[data-fit^='up'] :is(.time, .users) {
+  display: none;
+}
+/* A short shift that took free room for its name: the line at the side is its real length. */
+.event[data-grown] {
+  background:
+    linear-gradient(color-mix(in srgb, var(--shift-ink) 45%, transparent) 0 0) left top / 3px var(--own) no-repeat,
+    var(--shift);
+}
+/* As in the original, a shift opens under the mouse, and the other half of a night shift opens with it. TimeGrid marks both with
+   data-over by the mouse itself, not by a media query: a laptop with a touch screen may say that it has no mouse.
+   The height moves only on the way in, so that the name is measured right on the way out. */
+.week .event:is(:focus-visible, [data-over]) {
+  z-index: 5;
+  left: 2% !important;
+  width: 90% !important;
+  min-height: max-content !important;
+  padding-inline: 5px;
+  scale: 1.02;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 30%);
+  transition:
+    left 0.2s ease,
+    width 0.2s ease,
+    scale 0.2s ease,
+    box-shadow 0.2s ease,
+    min-height 0.2s ease;
+}
+.week .event:is(:focus-visible, [data-over]) strong {
+  writing-mode: horizontal-tb;
+  rotate: none;
+  white-space: normal;
+}
+.week .event:is(:focus-visible, [data-over]) :is(.time, .users) {
+  display: block;
+}
+@media (any-hover: hover) {
+  .dayView .event:hover {
+    z-index: 5;
+    scale: 1.02;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 30%);
+  }
+}
+/* One day: the hours, and beside them the messages and the shift that was chosen. */
+.dayView {
+  display: grid;
+  grid-template-columns: 20vw minmax(0, 1fr);
+  gap: 22px;
+  height: calc(100dvh - max(82px, 52px + 2 * var(--gutter)));
+  min-height: 480px;
+  padding-inline: 0 4px;
+  margin-block-start: 16px;
+}
+.dayView .day {
+  height: 100%;
+  border-radius: var(--r1);
+}
+.dayView .event {
+  font-size: 14px;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+.side > * {
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: var(--r1);
+  box-shadow: var(--shadow-1);
+}
+.side > :first-child {
+  flex: 1;
+  border: var(--card-border);
+}
+.side > :last-child {
+  flex: 2;
+  border: 1px solid var(--shift, var(--line));
+}
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  height: calc(100dvh - max(72px, 54px + var(--gutter)));
+  min-height: 520px;
+  padding: 0 6px 4px;
+  margin-block: 18px calc(-1 * var(--gutter));
+}
+.monthHead {
+  margin-block-end: -10px;
+  color: var(--text-2);
+  font-size: 15px;
+  text-align: center;
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 2px 4px 4px;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--r1);
+}
+.cell > button {
+  flex: none;
+}
+.out {
+  background: #e3e9e9;
+}
+.out > * {
+  opacity: 0.62;
+}
+.cellToday {
+  border: 2px solid var(--primary);
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: var(--shift);
+  color: var(--shift-ink);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* The hour goes to a second line, which is not seen, when the name needs the whole width. */
+.item > :first-child {
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 26px;
+  text-overflow: ellipsis;
+}
+.item small {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 400;
+}
+.item:hover {
+  filter: brightness(0.96);
+}
+.more {
+  min-height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--focus);
+  font-size: 12px;
+  cursor: pointer;
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--shift);
+}
+:global([data-theme='dark']) .out {
+  background: var(--surface-2);
+}
+@media (max-width: 1199px), (any-hover: none) {
+  .bar {
+    justify-content: space-between;
+    margin-block-start: 0;
+  }
+  .bar > :global(.nav-narrow) {
+    display: block;
+  }
+  .mine {
+    min-height: var(--tap);
+  }
+  /* An hour is a full touch target where there is no mouse. */
+  .week,
+  .month,
+  .dayView {
+    margin-block: 8px 0;
+  }
+  .week {
+    height: auto;
+    padding-inline: 2px;
+    overflow: auto;
+    --day-min: 132px;
+  }
+  .week .hours {
+    min-height: calc(25 * var(--tap));
+  }
+  .event {
+    min-height: var(--tap);
+  }
+  .label2 {
+    width: 15px;
+    font-size: 12px;
+    line-height: 13px;
+  }
+  .time,
+  .users {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .item {
+    min-height: var(--tap);
+    font-size: 14px;
+  }
+  .item > :first-child {
+    line-height: 17px;
+    text-align: start;
+    white-space: normal;
+  }
+  .item small {
+    font-size: 13px;
+  }
+  .more {
+    min-height: var(--tap);
+    font-size: 14px;
+  }
+  .month {
+    height: auto;
+    gap: 6px;
+  }
+}
+@media (max-width: 1000px) {
+  .dayView {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .dayView .day {
+    order: -1;
+    height: max(100dvh, 900px);
+  }
+  .side > * {
+    overflow: visible;
+  }
+}
+@media (max-width: 700px) {
+  .bar > * {
+    width: 100%;
+  }
+  .month {
+    gap: 3px;
+    min-height: 0;
+    padding: 0;
+  }
+  .cell {
+    min-height: 60px;
+    align-items: center;
+  }
+}

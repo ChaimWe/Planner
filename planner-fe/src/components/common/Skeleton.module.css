@@ -1,0 +1,14 @@
+.skeleton {
+  display: grid;
+  gap: var(--s3);
+}
+.bone {
+  border-radius: var(--r2);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 45%, var(--surface-2) 65%) 0 0 / 300% 100%;
+  animation: shine 1.4s linear infinite;
+}
+@keyframes shine {
+  to {
+    background-position: -150% 0;
+  }
+}

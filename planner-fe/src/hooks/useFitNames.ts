@@ -24,30 +24,35 @@ export const useFitNames = <T extends HTMLElement>(waysOf: (button: HTMLElement)
         name.offsetLeft + name.offsetWidth <= button.clientWidth + 1 &&
         // Written flat, the hours and the people under the name must not be cut at the side either.
         (button.dataset.fit!.startsWith('up') || button.scrollWidth <= button.clientWidth + 1);
-      button.style.minHeight = '';
-      delete button.dataset.grown;
       const list = ways.current(button);
       let done = false;
-      for (const way of list) {
-        button.dataset.fit = way;
-        if (whole() && short() <= 1) {
-          done = true;
-          break;
+      // A title with more than the name of the shift (data-extra) is tried whole first, and only then as the name alone.
+      for (const brief of name.querySelector('[data-extra]') ? [false, true] : [false]) {
+        button.toggleAttribute('data-brief', brief);
+        button.style.minHeight = '';
+        delete button.dataset.grown;
+        for (const way of list) {
+          button.dataset.fit = way;
+          if (whole() && short() <= 1) {
+            done = true;
+            break;
+          }
         }
-      }
-      if (done) continue;
-      const room = Number(button.dataset.room) * minute;
-      for (const way of list) {
-        button.dataset.fit = way;
-        const need = button.offsetHeight + short() + 1;
-        // The line at its side still shows the real length (--own).
-        if (whole() && need <= room) {
-          button.style.setProperty('--own', `${button.offsetHeight}px`);
-          button.dataset.grown = '';
-          button.style.minHeight = `${need}px`;
-          done = true;
-          break;
+        if (done) break;
+        const room = Number(button.dataset.room) * minute;
+        for (const way of list) {
+          button.dataset.fit = way;
+          const need = button.offsetHeight + short() + 1;
+          // The line at its side still shows the real length (--own).
+          if (whole() && need <= room) {
+            button.style.setProperty('--own', `${button.offsetHeight}px`);
+            button.dataset.grown = '';
+            button.style.minHeight = `${need}px`;
+            done = true;
+            break;
+          }
         }
+        if (done) break;
       }
       if (!done) button.dataset.fit = list.at(-1);
     }

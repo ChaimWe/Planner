@@ -192,6 +192,17 @@
   font-size: 12px;
   line-height: 15px;
 }
+/* No room for the whole title: the name of the shift alone, and the teams come back under the mouse and in focus. */
+.event[data-brief]:not(:hover, :focus-visible) [data-extra] {
+  display: none;
+}
+.event[data-brief][data-fit^='up']:not(:hover, :focus-visible) {
+  padding-inline: 0;
+}
+.event[data-brief][data-fit^='up']:not(:hover, :focus-visible) strong {
+  font-size: 12px;
+  line-height: 11px;
+}
 .event[data-grown] {
   background:
     linear-gradient(color-mix(in srgb, var(--shift-ink) 45%, transparent) 0 0) left top / 3px var(--own) no-repeat,

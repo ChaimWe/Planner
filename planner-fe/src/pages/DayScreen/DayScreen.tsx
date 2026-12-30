@@ -68,7 +68,7 @@ export const DayScreen = observer(() => {
       .filter(
         (s) => (wanted.length ? wanted.includes(s.id) : s.kind === 'shift') && (!ui.onlyOperational || s.operational),
       )
-      .map((s) => ({ ...s, title: `${s.title} - ${teamNames(s, teams)}` }));
+      .map((s) => ({ ...s, short: s.title, title: `${s.title} - ${teamNames(s, teams)}` }));
     const slots = [addDays(from, -1), ...days].flatMap((d) => slotsOf(d, all, week.data?.assignments ?? []));
     const p = { slots, people: week.data?.people ?? [], notes: {}, team: table.teams[0] };
     return (

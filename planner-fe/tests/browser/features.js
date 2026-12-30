@@ -306,9 +306,11 @@ const TESTS = {
     try {
       await go('/');
       await click('ניהול חופשות');
-      await until('חלון', dialog);
-      await until('לשוניות', () => dialog().querySelector('[role=tab]'));
-      const tabs = [...dialog().querySelectorAll('[role=tab]')];
+      // A lead who is new gets the offer of a tour a moment later, on top: the window of the vacations is the one with tabs.
+      const own = () =>
+        [...doc().querySelectorAll('.ant-modal-wrap')].filter(seen).find((w) => w.querySelector('[role=tab]'));
+      await until('לשוניות', own);
+      const tabs = [...own().querySelectorAll('[role=tab]')];
       if (tabs.length < 2) throw new Error('אין לשוניות');
       for (const t of tabs) {
         hit(t);

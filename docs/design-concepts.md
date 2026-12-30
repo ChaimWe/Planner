@@ -50,7 +50,8 @@ variables, not the DarkReader library; phone sizes; names that were cut in the o
 not shown; the open menu is 168px wide and not 150px, because five names were cut; a long name in a shift card takes two lines, and in a
 column under 108px its square is 30px and not 40px; on the hours boards a shift name is always whole: in one line, in two, in smaller letters or
 on its side, the first of these that fits (`src/hooks/useFitNames.ts`), and a short shift may grow down into free hours, with a dark line at its side
-for its real length; the board of several teams opens on 07:00 and not 08:00; the red label of a person who is not free, and the shifts beside a name in the side
+for its real length; where a block of a combined board has no room for "shift - teams", it shows the name of the shift alone and the teams come
+back under the mouse and in focus; the board of several teams opens on 07:00 and not 08:00; the red label of a person who is not free, and the shifts beside a name in the side
 panel, take two lines when they are long, and a card with such a label may be a little taller; pressing the square of a card or the head of a day replaces "שיבוץ מרובה".
 
 ## Motion (at most four on a page, 150-400 ms, transform and opacity only)

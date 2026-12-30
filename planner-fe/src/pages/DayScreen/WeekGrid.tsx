@@ -7,6 +7,8 @@ import { namesOf, layoutDay, type Slot } from '../../utils/roster';
 import css from './DayScreen.module.css';
 
 const HOURS = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`);
+/** The name of the shift alone, when the title carries the names of the teams too. */
+const shortOf = ({ shift }: Slot) => (shift as Slot['shift'] & { short?: string }).short ?? shift.title;
 const WAYS: Fit[] = ['wrap', 'small', 'line', 'up', 'upSmall'];
 const waysOf = () => WAYS;
 /** One week of several teams: big day numbers on top, the hours on the right, and the names inside every shift. Opens on seven in the morning, so that the name of a morning shift is seen. */
@@ -66,7 +68,10 @@ export const WeekGrid = ({
                 }}
               >
                 <span className="num">{fmtTimes(b.item.shift)}</span>
-                <strong>{b.item.shift.title}</strong>
+                <strong>
+                  {shortOf(b.item)}
+                  <span data-extra>{b.item.shift.title.slice(shortOf(b.item).length)}</span>
+                </strong>
                 {b.item.people.map((id) => (
                   <span key={id}>{namesOf({ ...b.item, people: [id] }, people)}</span>
                 ))}

@@ -1,11 +1,11 @@
 import { CheckOutlined, CloseCircleFilled, CloseOutlined, StarFilled } from '@ant-design/icons';
-import { Tooltip } from 'antd';
 import { forwardRef, memo, type ReactNode } from 'react';
 import type { Shift } from '../../types/types';
 import { shiftVars } from '../../utils/color';
 import { fmtShort, fmtTimes } from '../../utils/dates';
 import { KEY_SHIFT, staffingOf } from '../../utils/roster';
 import { Avatar } from '../common/Avatar';
+import { Tips } from '../common/Tips';
 import css from './ShiftCard.module.css';
 
 export interface CardPerson {
@@ -48,40 +48,42 @@ export const ShiftCard = memo(
           data-tour={tour}
           aria-label={`${shift.title}, ${fmtShort(date)}`}
         >
-          <header className={css.head} data-tour={tour && `${tour}-header`}>
-            <Tooltip title={onPick ? `${square}. לחיצה בוחרת את הכרטיס` : square}>
-              {onPick ? (
-                <button
-                  type="button"
-                  className={css.square}
-                  aria-pressed={Boolean(chosen)}
-                  aria-label={`בחירת ${shift.title}, ${fmtShort(date)}`}
-                  data-tour="assign-select"
-                  onClick={onPick}
-                >
-                  {mark}
-                </button>
-              ) : (
-                <span className={css.square}>{mark}</span>
-              )}
-            </Tooltip>
-            <Tooltip title={`${shift.title}, ${fmtTimes(shift)}`}>
-              <button type="button" className={css.title} onClick={onOpen}>
-                {shift.title}
-                <span className="sr-only">
-                  , {fmtTimes(shift)}
-                  {shift.operational ? `, ${KEY_SHIFT}` : ''}
-                </span>
+          <Tips className={css.head} data-tour={tour && `${tour}-header`}>
+            {onPick ? (
+              <button
+                type="button"
+                className={css.square}
+                aria-pressed={Boolean(chosen)}
+                aria-label={`בחירת ${shift.title}, ${fmtShort(date)}`}
+                data-tip={`${square}. לחיצה בוחרת את הכרטיס`}
+                data-tour="assign-select"
+                onClick={onPick}
+              >
+                {mark}
               </button>
-            </Tooltip>
-            {shift.staffing > 0 && (
-              <Tooltip title={count}>
-                <span className={`${css.badge} ${css[state]} num`} role="img" aria-label={count}>
-                  {people.length}/{shift.staffing}
-                </span>
-              </Tooltip>
+            ) : (
+              <span className={css.square} data-tip={square}>
+                {mark}
+              </span>
             )}
-          </header>
+            <button
+              type="button"
+              className={css.title}
+              data-tip={`${shift.title}, ${fmtTimes(shift)}`}
+              onClick={onOpen}
+            >
+              {shift.title}
+              <span className="sr-only">
+                , {fmtTimes(shift)}
+                {shift.operational ? `, ${KEY_SHIFT}` : ''}
+              </span>
+            </button>
+            {shift.staffing > 0 && (
+              <span className={`${css.badge} ${css[state]} num`} data-tip={count} role="img" aria-label={count}>
+                {people.length}/{shift.staffing}
+              </span>
+            )}
+          </Tips>
           {onRemove && (
             <button
               type="button"

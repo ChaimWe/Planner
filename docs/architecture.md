@@ -27,7 +27,7 @@ planner-fe/
     components/Name/      not tied to one page; common/ holds the small shared parts, one per file
     hooks/ services/ stores/ theme/ types/ utils/
   tests/unit/             run by `npm test`
-  tests/browser/          run in the open site: sizes, accessibility, roles, features, two windows
+  tests/browser/          run in the open site: sizes, accessibility, roles, features, speed, two windows
 tools/                    start, verify, backup, licences, palette; which MongoDB program to use, opening the browser
 eslint.config.js          one set of lint rules for the server, the site and the tools
 .prettierrc.json          the style of the code; the editor reads it too
@@ -59,7 +59,7 @@ system) - `pages/<Name>/<Name>.tsx` + css module. Tokens are in `theme/tokens.cs
   server sends the one the browser takes (`middlewares/compress.ts`). The same file compresses the big JSON answers. The server reads
   the list of files when it starts: after a new build, start it again.
 - **Drawing.** An answer from the server keeps every object that did not change (`utils/keepSame.ts`), and a part of the page whose
-  props are the same objects is not drawn again. On the assignment board and the workers table, a day, a card and a row get only
+  props are the same objects is not drawn again. On the assignment board, the workers table and the spreadsheet, a day, a card and a row get only
   their own data. Pass them no new array, object or function at every drawing: `hooks/useSame.ts` has the tools for it.
 - **Reading ahead.** When the mouse or the keyboard rests on a page of the menu, its code and its data are read
   (`services/ahead.ts`); so are the weeks beside the one on screen. The addresses there must be the ones the page uses. What was
@@ -67,6 +67,9 @@ system) - `pages/<Name>/<Name>.tsx` + css module. Tokens are in `theme/tokens.cs
 - **Seen first.** The second week of the board is drawn right after the first (`hooks/useLater.ts`).
 - **Measuring.** Writing to the page and measuring it in turns, one thing after another, makes the browser arrange the page every
   time. Write to all, and then measure all, as in `hooks/useFitNames.ts`.
+- **Tooltips.** A tooltip of antd costs more than the button it explains. Where there are many, `components/common/Tips.tsx` makes
+  one, when the mouse arrives.
+- **Checking.** `tests/browser/speed.js` counts what one small action draws again, and says when it is too much.
 - **Painting.** A board has hundreds of cards, so what costs one card a little costs the board a lot. In a card, hide a button by
   a transparent colour and not by `opacity`, and let a list scroll only under the pointer or the keyboard: each of these is a layer
   that the browser arranges again at every click.

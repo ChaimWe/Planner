@@ -88,11 +88,15 @@
 .table tbody .call th {
   background: var(--surface-2);
 }
-.table tbody th.line {
+.table tbody .here th {
   background: color-mix(in srgb, var(--primary) 15%, var(--surface)) !important;
 }
-.table td.line {
+.table .here td,
+.table .column {
   background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+.table td.chosen {
+  background: var(--surface);
 }
 .table thead th.line {
   box-shadow: inset 0 -3px 0 var(--primary);

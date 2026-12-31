@@ -1,23 +1,22 @@
-import { DownloadOutlined, PlusCircleTwoTone, RedoOutlined, TeamOutlined, UndoOutlined } from '@ant-design/icons';
+import { DownloadOutlined, RedoOutlined, TeamOutlined, UndoOutlined } from '@ant-design/icons';
 import { Button, Tooltip } from 'antd';
 import { BoardSlider, useBoardSlider } from '../../components/common/BoardSlider';
-import { Pop } from '../../components/common/Pop';
 import { observer } from 'mobx-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { Empty } from '../../components/common/Empty';
 import { PageHeader } from '../../components/common/PageHeader';
 import { RangeNav, goToday } from '../../components/common/RangeNav';
 import { Ready } from '../../components/common/Ready';
 import { Skeleton } from '../../components/common/Skeleton';
+import { useAction, useGroups, useSame } from '../../hooks/useSame';
 import { useMembers, useRoster, useShifts, useTeams } from '../../hooks/useTeams';
 import { teamTable } from '../../services/excel';
 import { notify } from '../../services/notify';
 import { applyChanges, reverse, type Change } from '../../services/roster.actions';
 import { session } from '../../stores/session.store';
 import { ui } from '../../stores/ui.store';
-import type { Member, Shift } from '../../types/types';
-import { shiftVars } from '../../utils/color';
+import type { Assignment, Member, Shift } from '../../types/types';
 import {
   WEEKDAYS,
   addDays,
@@ -33,8 +32,12 @@ import {
 import { canEdit, seesManagement } from '../../utils/permissions';
 import { byImportance, byOrder, isAvailable, recurs } from '../../utils/roster';
 import css from './Excel.module.css';
+import { ExcelRow } from './ExcelRow';
 
 const LIMIT = 20;
+const NO_SHIFTS: Shift[] = [];
+const NOTHING: Assignment[] = [];
+const peopleOf = (a: Assignment) => a.people;
 /** The table that looks and works like a spreadsheet: arrows, copy, cut, paste, delete, undo. */
 export const Excel = observer(() => {
   const lead = canEdit(session.me);
@@ -44,7 +47,7 @@ export const Excel = observer(() => {
   const count = wide ? 29 : 7;
   const from = weekStart(ui.date);
   const to = addDays(from, count - 1);
-  const days = daysFrom(from, count);
+  const days = useSame(daysFrom(from, count));
   const roster = useRoster(from, to, ids);
   const shiftsState = useShifts(ids);
   const membersState = useMembers(ids);
@@ -76,14 +79,19 @@ export const Excel = observer(() => {
     ),
   ];
   const rows = groups.flat();
-  const shifts = shiftsState.data ?? [];
-  const all = [...shifts, ...(roster.data?.shifts ?? []).filter((s) => !shifts.some((x) => x.id === s.id))];
-  const byId = new Map(all.map((s) => [s.id, s]));
+  const shifts = shiftsState.data ?? NO_SHIFTS;
+  const written = roster.data?.shifts ?? NO_SHIFTS;
+  const all = useMemo(
+    () => [...shifts, ...written.filter((s) => !shifts.some((x) => x.id === s.id))],
+    [shifts, written],
+  );
+  const byId = useMemo(() => new Map(all.map((s) => [s.id, s])), [all]);
+  const byPerson = useGroups(roster.data?.assignments ?? NOTHING, peopleOf);
   const people = rows.map((m) => m.person);
   const known = { shifts: all, people };
   const own = (person: string, date: string) =>
-    (roster.data?.assignments ?? [])
-      .filter((a) => a.date === date && a.people.includes(person))
+    (byPerson.get(person) ?? NOTHING)
+      .filter((a) => a.date === date)
       .flatMap((a) => byId.get(a.shift) ?? [])
       .sort(byImportance);
   const choices = (date: string) =>
@@ -216,66 +224,30 @@ export const Excel = observer(() => {
       </div>
     );
   };
-  // One colour for a cell, as in the original: the shift's, and only without one the chore's or the absence's.
-  const main = (list: Shift[]) => list.find((s) => s.kind === 'shift') ?? list[0]!;
+  const onChoose = useAction((row: number, col: number) => {
+    setAt({ row, col });
+    setOpen(false);
+  });
+  const onOpen = useAction((row: number, col: number) => {
+    setAt({ row, col });
+    if (lead) setOpen(true);
+  });
+  const onClose = useAction(() => setOpen(false));
   const row = (m: Member, r: number) => (
-    <tr key={m.id} className={m.role === 'teamLead' ? css.lead : m.onCall ? css.call : undefined}>
-      <th scope="row" className={at.row === r ? css.line : undefined}>
-        {m.person.name}
-      </th>
-      {days.map((d, c) => {
-        const list = own(m.person.id, d);
-        const on = isAvailable(m, d);
-        const mine = at.row === r && at.col === c;
-        const text = list.length ? list.map((s) => s.title).join(', ') : on ? 'ללא שיבוץ' : 'לא פעיל';
-        // The button itself never changes place, so a chosen cell keeps the focus. The menu hangs on a layer beside it.
-        const button = (
-          <button
-            type="button"
-            data-at={`${r}|${c}`}
-            tabIndex={mine ? 0 : -1}
-            disabled={!on && !list.length}
-            title={list.length ? text : undefined}
-            aria-label={`${m.person.name}, ${fmtShort(d)}: ${text}`}
-            className={css.button}
-            onFocus={() => {
-              if (!mine) {
-                setAt({ row: r, col: c });
-                setOpen(false);
-              }
-            }}
-            onClick={() => {
-              setAt({ row: r, col: c });
-              if (lead) setOpen(true);
-            }}
-          >
-            {list.length > 0 && (
-              <span className={css.part} style={shiftVars(main(list).color)}>
-                {list.map((s) => s.title).join('+')}
-              </span>
-            )}
-            {lead && on && <PlusCircleTwoTone className={css.plus} twoToneColor="#26bfbf" aria-hidden="true" />}
-          </button>
-        );
-        return (
-          <td key={d} className={`${css.cell} ${mine ? css.chosen : at.row === r || at.col === c ? css.line : ''}`}>
-            {button}
-            {lead && mine && (
-              <Pop
-                open={open}
-                onOpenChange={(v) => {
-                  if (!v) setOpen(false);
-                }}
-                title={`${m.person.name}, ${fmtShort(d)}`}
-                content={open ? menu(m, d) : null}
-              >
-                <span className={css.anchor} aria-hidden="true" />
-              </Pop>
-            )}
-          </td>
-        );
-      })}
-    </tr>
+    <ExcelRow
+      key={m.id}
+      member={m}
+      row={r}
+      days={days}
+      own={byPerson.get(m.person.id) ?? NOTHING}
+      byId={byId}
+      lead={lead}
+      at={at.row === r ? at.col : null}
+      menu={open && at.row === r ? menu(m, days[at.col]) : null}
+      onChoose={onChoose}
+      onOpen={onOpen}
+      onClose={onClose}
+    />
   );
   const title = `איוש ${team?.name.startsWith('צוות') ? team.name : `צוות ${team?.name ?? ''}`}`;
   let r = -1;
@@ -336,6 +308,13 @@ export const Excel = observer(() => {
             <div className={css.scroll} ref={box} onScroll={slider.onScroll} data-tour="excel-table" tabIndex={-1}>
               <table className={`${css.table} ${wide ? css.wide : ''}`}>
                 <caption className="sr-only">שיבוצים לפי עובד ותאריך</caption>
+                {/* The chosen column is coloured here, so that moving sideways does not draw every row. */}
+                <colgroup>
+                  <col />
+                  {days.map((d, c) => (
+                    <col key={d} className={at.col === c ? css.column : undefined} />
+                  ))}
+                </colgroup>
                 <thead>
                   <tr>
                     <th scope="col" className={css.corner}>

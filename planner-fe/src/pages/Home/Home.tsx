@@ -1,6 +1,6 @@
 import { Button } from 'antd';
 import { observer } from 'mobx-react';
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Empty } from '../../components/common/Empty';
 import { PageHeader } from '../../components/common/PageHeader';
 import { RangeNav, goToday } from '../../components/common/RangeNav';
@@ -12,18 +12,24 @@ import { RangePicker, ViewPicker, homeView } from '../../components/ViewPicker/V
 import { WorkerTable } from '../../components/WorkerTable/WorkerTable';
 import { useIsPhone } from '../../hooks/useMedia';
 import { useMembers, useRoster, useShifts, useTeams } from '../../hooks/useTeams';
+import { calendarAhead } from '../../services/ahead';
 import { withQuery } from '../../services/api';
 import { useApi } from '../../stores/data.store';
 import { session } from '../../stores/session.store';
 import { ui } from '../../stores/ui.store';
 import type { Note, Shift } from '../../types/types';
 import { addDays } from '../../utils/dates';
+import { load } from '../../utils/pages';
 import { rangeOf } from '../../utils/range';
 import { slotsOf } from '../../utils/roster';
 import { DayView, MonthView, TimeGrid } from './Calendar';
 import css from './Home.module.css';
 
-const DayScreen = lazy(() => import('../DayScreen/DayScreen').then((m) => ({ default: m.DayScreen })));
+const DayScreen = lazy(() => load.DayScreen().then((m) => ({ default: m.DayScreen })));
+
+/** What the filter lets through. */
+const show = (s: Shift) =>
+  ui.shown.includes(s.kind) && !ui.hidden.includes(s.id) && (!ui.onlyOperational || s.operational);
 
 /** The team's calendar: what is written, by day, by row or by person. */
 export const Home = observer(() =>
@@ -52,12 +58,14 @@ const TeamCalendar = observer(() => {
   const shifts = useShifts(ids);
   const members = useMembers(ids);
   const notes = useApi<Note[]>(team ? withQuery('/notes', { from: days[0], to, teams: [team.id] }) : null, 'notes');
+  const shown = Boolean(roster.data);
+  const teamId = team?.id;
+  const { range, date } = ui;
+  useEffect(() => (shown && teamId ? calendarAhead(teamId, range, date) : undefined), [shown, teamId, range, date]);
   if (!teamState.loading && !teamState.error && !team)
     return <Empty title="אין לכם עדיין צוות" text="כשראש הצוות יוסיף אתכם, הלוח שלו יופיע כאן." />;
 
   const personFilter = ui.onlyMine && me.role === 'readonly' ? [me.id] : ui.people;
-  const show = (s: Shift) =>
-    ui.shown.includes(s.kind) && !ui.hidden.includes(s.id) && (!ui.onlyOperational || s.operational);
   const body = () => {
     const all = [...shifts.data!, ...roster.data!.shifts.filter((s) => !shifts.data!.some((x) => x.id === s.id))];
     const slots = [from, ...days]

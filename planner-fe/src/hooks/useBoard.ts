@@ -1,12 +1,19 @@
+import { useMemo } from 'react';
 import { applyChanges, openSlots, type Change } from '../services/roster.actions';
 import { notify } from '../services/notify';
 import { ui } from '../stores/ui.store';
-import type { Shift } from '../types/types';
+import type { Assignment, Member, Shift } from '../types/types';
 import { addDays, fmtShort, weekStart } from '../utils/dates';
 import { isAvailable, parseKey, recurs } from '../utils/roster';
+import { useAction, useGroups, useSame } from './useSame';
 import { useMembers, useRoster, useShifts, useTeams } from './useTeams';
 
 export const BOARD_DAYS = 14;
+// Always the same empty lists, so that a board without data is not drawn again and again.
+const NO_SHIFTS: Shift[] = [];
+const NO_MEMBERS: Member[] = [];
+const NO_ASSIGNMENTS: Assignment[] = [];
+const dateOf = (a: Assignment) => [a.date];
 /** The two weeks of the assignment board, with the actions on it. The board and the tools beside it use the same one. */
 export const useBoard = () => {
   const { team, ...teamState } = useTeams();
@@ -16,14 +23,25 @@ export const useBoard = () => {
   const roster = useRoster(from, to, ids);
   const shiftsState = useShifts(ids);
   const membersState = useMembers(ids);
-  const active = shiftsState.data ?? [];
-  const members = membersState.data ?? [];
-  const shifts = [...active, ...(roster.data?.shifts ?? []).filter((s) => !active.some((a) => a.id === s.id))];
-  const people = [
-    ...members.map((m) => m.person),
-    ...(roster.data?.people ?? []).filter((p) => !members.some((m) => m.person.id === p.id)),
-  ];
-  const assignments = roster.data?.assignments ?? [];
+  const active = shiftsState.data ?? NO_SHIFTS;
+  const members = membersState.data ?? NO_MEMBERS;
+  const written = roster.data?.shifts;
+  const others = roster.data?.people;
+  /** Every shift and person the board knows, also those who are no longer in the team. */
+  const all = useMemo(
+    () => ({
+      shifts: [...active, ...(written ?? []).filter((s) => !active.some((a) => a.id === s.id))],
+      people: [
+        ...members.map((m) => m.person),
+        ...(others ?? []).filter((p) => !members.some((m) => m.person.id === p.id)),
+      ],
+    }),
+    [active, members, written, others],
+  );
+  const known = useSame(all);
+  const { shifts, people } = known;
+  const assignments = roster.data?.assignments ?? NO_ASSIGNMENTS;
+  const byDate = useGroups(assignments, dateOf);
 
   /** Puts one person on one slot or on all of them, and points out what may clash on the same day. */
   const placePerson = (person: string, targets: { shift: string; date: string }[]) => {
@@ -48,7 +66,7 @@ export const useBoard = () => {
         }),
     );
     const changes: Change[] = good.map((t) => ({ op: 'add', person, ...t }));
-    void applyChanges(changes, { shifts, people }).then((done) => {
+    void applyChanges(changes, known).then((done) => {
       if (done.length && clash.length) notify.warn(`שים לב, ל${name} יש גם ${clash.join(', ')}`);
     });
   };
@@ -61,7 +79,7 @@ export const useBoard = () => {
     void openSlots(shift, dates);
   };
   /** A drop, or a tap after a tap: the same rules for both. */
-  const drop = (what: { type: 'person' | 'shift'; id: string }, where: { shift?: string; date: string }) => {
+  const drop = useAction((what: { type: 'person' | 'shift'; id: string }, where: { shift?: string; date: string }) => {
     const chosen = ui.selected;
     if (what.type === 'person') {
       if (!where.shift) return;
@@ -78,7 +96,7 @@ export const useBoard = () => {
     }
     // People go one after another onto the same chosen cards; a shift added to the chosen days is done.
     if (what.type === 'shift') ui.clearSelection();
-  };
+  });
   return {
     team,
     teamState,
@@ -91,9 +109,9 @@ export const useBoard = () => {
     shifts,
     people,
     members,
+    known,
     assignments,
-    placePerson,
-    placeShift,
+    byDate,
     drop,
   };
 };

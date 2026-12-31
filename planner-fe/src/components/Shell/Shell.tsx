@@ -23,10 +23,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useIsPhone, useMedia } from '../../hooks/useMedia';
 import { useTeams } from '../../hooks/useTeams';
+import { pageAhead } from '../../services/ahead';
 import { notify } from '../../services/notify';
 import { session } from '../../stores/session.store';
 import { ui } from '../../stores/ui.store';
-import type { Role } from '../../types/types';
+import type { Role, Team } from '../../types/types';
 import { ROLE_NAMES, isLead } from '../../utils/permissions';
 import { Avatar } from '../common/Avatar';
 import { Dialogs } from '../Dialogs/Dialogs';
@@ -47,21 +48,32 @@ export const LegalLinks = () => (
 
 const Entry = ({
   item,
+  team,
   path,
   close,
   row,
   text = true,
 }: {
   item: NavItem;
+  team: Team | undefined;
   path: string;
   close?: () => void;
   row?: boolean;
   text?: boolean;
 }) => {
   const now = isCurrent(item, path);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  // The mouse that only passes over the menu asks for nothing.
+  const wait = () => {
+    clearTimeout(timer.current);
+    if (!now) timer.current = setTimeout(() => pageAhead(item.to, team), 60);
+  };
   const link = (
     <NavLink
       to={item.to}
+      onPointerEnter={wait}
+      onPointerLeave={() => clearTimeout(timer.current)}
+      onFocus={wait}
       onClick={() => {
         item.onOpen?.();
         close?.();
@@ -253,7 +265,7 @@ const Tools = observer(({ path }: { path: string }) => {
 
 export const Shell = observer(() => {
   const { pathname } = useLocation();
-  const { teams } = useTeams();
+  const { teams, team } = useTeams();
   const phone = useIsPhone();
   const me = session.me!;
   const items = navFor(me, teams);
@@ -295,7 +307,7 @@ export const Shell = observer(() => {
           </button>
           <div className={css.items}>
             {items.map((i) => (
-              <Entry key={i.label} item={i} path={pathname} text={open} />
+              <Entry key={i.label} item={i} team={team} path={pathname} text={open} />
             ))}
           </div>
           <div className={css.bottom}>
@@ -335,7 +347,7 @@ export const Shell = observer(() => {
       </div>
       <nav className={css.bottomNav} aria-label="ראשי">
         {items.slice(0, 4).map((i) => (
-          <Entry key={i.label} item={i} path={pathname} />
+          <Entry key={i.label} item={i} team={team} path={pathname} />
         ))}
         <button
           type="button"
@@ -350,7 +362,7 @@ export const Shell = observer(() => {
       <Drawer title="עוד" placement="bottom" height="auto" open={ui.menuOpen} onClose={() => ui.setMenu(false)}>
         <div className={css.menu}>
           {items.slice(4).map((c) => (
-            <Entry key={c.label} item={c} path={pathname} row close={() => ui.setMenu(false)} />
+            <Entry key={c.label} item={c} team={team} path={pathname} row close={() => ui.setMenu(false)} />
           ))}
         </div>
         <UserMenu phone close={() => ui.setMenu(false)} />

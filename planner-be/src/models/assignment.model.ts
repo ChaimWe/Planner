@@ -23,4 +23,6 @@ const assignment = new Schema<Assignment>({
 });
 assignment.index({ shift: 1, date: 1 }, { unique: true });
 assignment.index({ teams: 1, date: 1 });
+// The admin's month reads every team at once.
+assignment.index({ date: 1 });
 export const AssignmentModel = model<Assignment>('Assignment', assignment);

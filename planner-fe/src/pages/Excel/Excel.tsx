@@ -48,7 +48,7 @@ export const Excel = observer(() => {
   const roster = useRoster(from, to, ids);
   const shiftsState = useShifts(ids);
   const membersState = useMembers(ids);
-  const [at, setAt] = useState<{ row: number; col: number }>({ row: 0, col: weekdayOf(ui.date) });
+  const [at, setAt] = useState<{ row: number; col: number }>({ row: 0, col: 0 });
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const clip = useRef<string[] | null>(null);
@@ -57,9 +57,10 @@ export const Excel = observer(() => {
   const box = useRef<HTMLDivElement>(null);
   const slider = useBoardSlider(box);
   useEffect(() => {
-    setPast([]);
-    setFuture([]);
-    setAt({ row: 0, col: 0 });
+    // On the first drawing all are already so: the same value does not draw the whole table a second time.
+    setPast((p) => (p.length ? [] : p));
+    setFuture((f) => (f.length ? [] : f));
+    setAt((a) => (a.row || a.col ? { row: 0, col: 0 } : a));
   }, [team?.id]);
 
   const members = (membersState.data ?? []).filter((m) => m.active);

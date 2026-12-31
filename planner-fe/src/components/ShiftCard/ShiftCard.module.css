@@ -138,6 +138,11 @@ button.square::after {
   overflow: hidden auto;
   scrollbar-width: none;
 }
+/* A list that scrolls costs the browser a layer, and a board has hundreds. So it scrolls only under the pointer or the
+   keyboard; its place is kept. A list without buttons stays as it is: the keyboard reaches it only while it scrolls. */
+.card:not(:hover, :focus-within) .people:has(.remove) {
+  overflow: hidden;
+}
 .people > li {
   width: 100%;
 }
@@ -197,6 +202,7 @@ button.square::after {
   row-gap: 1px;
   padding-block-start: 0;
 }
+/* Hidden by a transparent colour and not by opacity: opacity gives every button a layer of its own, and a board has hundreds. */
 .remove {
   position: absolute;
   inset-block-start: 1px;
@@ -209,10 +215,9 @@ button.square::after {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #c62f37;
+  background: none;
+  color: transparent;
   font-size: 15px;
-  opacity: 0;
   cursor: pointer;
 }
 .remove::after {
@@ -222,7 +227,8 @@ button.square::after {
 }
 .person:hover .remove,
 .remove:focus-visible {
-  opacity: 1;
+  background: #fff;
+  color: #c62f37;
 }
 .empty {
   display: grid;
@@ -288,8 +294,8 @@ button.square::after {
     width: var(--tap);
     height: var(--tap);
     background: none;
+    color: #c62f37;
     font-size: 20px;
-    opacity: 1;
   }
   .x {
     width: 26px;

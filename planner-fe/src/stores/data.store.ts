@@ -2,6 +2,7 @@ import { makeAutoObservable, observable, runInAction } from 'mobx';
 import { useCallback, useEffect } from 'react';
 import { api } from '../services/api';
 import type { Topic } from '../types/types';
+import { keepSame } from '../utils/keepSame';
 
 /** Everything read from the server, kept by address. A message from the server marks a topic as old, and what is on screen is read again. */
 class Entry {
@@ -13,13 +14,25 @@ class Entry {
   stale = true;
   users = 0;
   run = 0;
+  /** A page that opens after this moment reads again. */
+  goodUntil = Infinity;
   constructor(
     readonly url: string,
     readonly topics: Topic[],
   ) {
-    makeAutoObservable(this, { url: false, topics: false, users: false, run: false, data: observable.ref });
+    makeAutoObservable(this, {
+      url: false,
+      topics: false,
+      users: false,
+      run: false,
+      goodUntil: false,
+      data: observable.ref,
+    });
   }
 }
+
+/** How long an answer that was read ahead counts as new. */
+const AHEAD_MS = 30_000;
 
 class DataStore {
   entries = new Map<string, Entry>();
@@ -33,6 +46,7 @@ class DataStore {
   }
   async fetch(e: Entry) {
     const run = (e.run += 1);
+    e.goodUntil = Infinity;
     runInAction(() => {
       e.loading = true;
       e.stale = false;
@@ -41,7 +55,7 @@ class DataStore {
       const data = await api.get(e.url);
       if (run === e.run)
         runInAction(() => {
-          e.data = data;
+          e.data = keepSame(e.data, data);
           e.error = null;
           e.loading = false;
         });
@@ -52,6 +66,15 @@ class DataStore {
           e.loading = false;
         });
     }
+  }
+  /** Reads an address that a page is about to ask for. What is already here is shown at once anyway, and read again then. */
+  async ahead<T>(url: string, topics: Topic[]): Promise<T | undefined> {
+    const e = this.entry(url, topics);
+    if (e.users > 0 || !e.stale || e.data !== undefined) return e.data as T | undefined;
+    const reading = this.fetch(e);
+    e.goodUntil = Date.now() + AHEAD_MS;
+    await reading;
+    return e.data as T | undefined;
   }
   /** Several messages in a moment become one read. */
   invalidate(...topics: Topic[]) {
@@ -73,7 +96,7 @@ class DataStore {
       for (const e of this.entries.values()) {
         if (e.data === undefined || !e.url.startsWith(prefix)) continue;
         e.run += 1; // an answer already on its way is older than this change
-        e.data = change(e.data as T);
+        e.data = keepSame(e.data, change(e.data as T));
         e.loading = false;
       }
     });
@@ -105,7 +128,7 @@ export const useApi = <T>(url: string | null, ...topics: Topic[]): ApiState<T> =
     // The entry may have been dropped between the first drawing and this moment.
     dataStore.entries.set(e.url, e);
     e.users += 1;
-    if (e.stale || e.error) void dataStore.fetch(e);
+    if (e.stale || e.error || Date.now() > e.goodUntil) void dataStore.fetch(e);
     return () => {
       e.users -= 1;
       if (e.users === 0) e.stale = true;

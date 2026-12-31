@@ -37,9 +37,17 @@ const results = [
       'tests/vacationTracks.test.ts',
       'tests/backup.test.ts',
       'tests/migrate.test.ts',
+      'tests/compress.test.ts',
     ]),
     step('lint', '.', ['node_modules/eslint/bin/eslint.js', '.', '--max-warnings', '0']),
-    step('tests: site', 'planner-fe', [tsx, '--test', 'tests/unit/dates.test.ts', 'tests/unit/roster.test.ts']),
+    step('tests: site', 'planner-fe', [
+      tsx,
+      '--test',
+      'tests/unit/ahead.test.ts',
+      'tests/unit/dates.test.ts',
+      'tests/unit/keepSame.test.ts',
+      'tests/unit/roster.test.ts',
+    ]),
   ])),
   await step('build', 'planner-fe', ['node_modules/vite/bin/vite.js', 'build']),
 ];

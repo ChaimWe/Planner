@@ -59,8 +59,7 @@ const FIXED: Record<string, string> = {
 };
 const within = (day: number, from: number, to: number) => day >= from && day <= to;
 
-/** Holidays from the Hebrew calendar itself. The old site kept a list for one year only. */
-export const specialDate = (date: string): string => {
+const holidayOf = (date: string): string => {
   const { day, month } = hebrewOf(date);
   const wd = weekdayOf(date);
   const at = (n: number) => hebrewOf(addDays(date, n));
@@ -96,4 +95,14 @@ export const specialDate = (date: string): string => {
   if (month === 'Tamuz' && ((day === 17 && wd !== 6) || (day === 18 && wd === 0))) return 'צום י״ז בתמוז';
   if (month === 'Av' && ((day === 9 && wd !== 6) || (day === 10 && wd === 0))) return 'תשעה באב';
   return '';
+};
+const holidays = new Map<string, string>();
+/** Holidays from the Hebrew calendar itself. The old site kept a list for one year only.
+ *  Every date is worked out once: it takes about ten conversions, and the pages ask again at every drawing. */
+export const specialDate = (date: string): string => {
+  const known = holidays.get(date);
+  if (known !== undefined) return known;
+  const name = holidayOf(date);
+  holidays.set(date, name);
+  return name;
 };

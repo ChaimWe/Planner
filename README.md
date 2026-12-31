@@ -4,14 +4,16 @@ Scheduling of shifts, chores and absences for teams. This folder is a full rewri
 
 ## Start it on this computer
 
-Double-click `start-planner.cmd`, or:
+Works on Windows, macOS and Linux, with Node 22 or later. On Windows, double-click `start-planner.cmd`. On any system:
 
 ```
 npm run setup     # once: installs the packages
 npm start         # database, server and site; opens http://localhost:3200
 ```
 
-The order is fixed: database, then the server, and the site only after the server answers. The database is a MongoDB on this computer (127.0.0.1:27217, files in `data/`); it can be looked at with MongoDB Compass.
+The order is fixed: database, then the server, and the site only after the server answers. The database is a MongoDB on this computer (127.0.0.1:27217, files in `data/`); it can be looked at with MongoDB Compass. The program is downloaded once to `mongodb/`, and the server tests use it too. On a system that MongoDB has no download for (Alpine Linux, for example), install MongoDB 7 and set `MONGOD` to the full path of `mongod`.
+
+`npm start -- --no-open` does not open a browser.
 
 It runs with made-up people only. Pick one on the sign-in page; `demo` has every role. `npm run reset-data` starts again from fresh made-up data.
 

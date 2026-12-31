@@ -1,22 +1,19 @@
 import crypto from 'node:crypto';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import path from 'node:path';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server-core';
+import { mongoBinary } from '../../tools/mongoBinary.mjs';
 
 process.env.ENV = 'local';
 process.env.MONGO = 'mongodb://127.0.0.1:1/unused';
 process.env.SITE_URL = 'http://localhost:3200';
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString('hex');
 
-export const MONGOD =
-  process.env.MONGOD ?? path.resolve('..', '..', 'local-run', 'mongodb', 'mongod-x64-win32-7.0.24.exe');
-
 /** A real server on a throw-away database. */
 export const startTestServer = async () => {
   const mongo = await MongoMemoryServer.create({
-    binary: { systemBinary: MONGOD, version: '7.0.24' },
+    binary: mongoBinary(),
     instance: { launchTimeout: 90_000 },
   });
   await mongoose.connect(mongo.getUri('planner-test'));

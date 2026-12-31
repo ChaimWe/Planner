@@ -3,7 +3,6 @@
 const PATHS = [
   '/',
   '/duty',
-  '/my-data',
   '/protected/mainpage',
   '/protected/shifts',
   '/protected/chores',
@@ -58,11 +57,6 @@ export async function run(names) {
     const [username, role] = who.split(':');
     await post('/auth/logout', {});
     const s = await post('/auth/local', { username });
-    await fetch('/api/me/consent', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'X-Planner': '1' },
-      body: JSON.stringify({ version: '2026-12-30' }),
-    });
     if (role)
       await fetch('/api/me/role', {
         method: 'PUT',

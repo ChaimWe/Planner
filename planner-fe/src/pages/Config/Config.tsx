@@ -47,7 +47,7 @@ import { session } from '../../stores/session.store';
 import type { Kind, Shift } from '../../types/types';
 import { shiftVars } from '../../utils/color';
 import { WEEKDAYS, WEEKDAYS_SHORT, fmtTimes } from '../../utils/dates';
-import { canManageShift, canSetWeight, isAdmin, isLead } from '../../utils/permissions';
+import { canEdit, canManageShift, canSetWeight, isAdmin } from '../../utils/permissions';
 import { KEY_SHIFT, KIND_NAMES, KIND_ONE, byOrder } from '../../utils/roster';
 import { ColorField } from '../../components/ShiftForm/ColorField';
 import { DailyTasks } from './DailyTasks';
@@ -404,7 +404,7 @@ export const Config = observer(() => {
   const archived = (old.data ?? []).filter(here);
   const count = (g: Group) => list.filter((s) => s.kind === 'shift' && groupOf(s) === g).length;
   const scope = kind === 'shift' && group === 'department' ? ('department' as const) : ('team' as const);
-  const sortable = isLead(me) && kind === 'shift' && group === 'fixed';
+  const sortable = canEdit(me) && kind === 'shift' && group === 'fixed';
   const reorder = async (from: number, to: number) => {
     if (to < 0 || to >= shown.length || from === to) return;
     const ids = arrayMove(shown, from, to).map((s) => s.id);

@@ -5,7 +5,7 @@
 | # | What | Who | Rule |
 | --- | --- | --- | --- |
 | P1 | Operator name and address, support and product contacts, accessibility coordinator: set in the server settings | Owner | L11, A6 |
-| P2 | Read and approve the policy, terms, cookies and accessibility texts; confirm the minimum age (18 is written now); check database registration | Owner and lawyer | L1, L2, L10, L12 |
+| P2 | Read and approve the policy, terms, cookies and accessibility texts; check database registration | Owner and lawyer | L1, L12 |
 | P3 | Confirm the texts that were garbled in the old source (`feature-parity.md`, section 12) | Owner | - |
 | P4 | Confirm that the organisation owns the logo that was taken from the old site (`planner-fe/public/planner-logo.png`) | Owner | C3 |
 | P5 | The lists `chores.xlsx` and `absences.xlsx` that filled a new team in the old system; they are not in the old folder | Owner | - |

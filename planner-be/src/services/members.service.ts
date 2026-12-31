@@ -331,6 +331,9 @@ export const changeRole = async (
   const current: ManagerRole = globalRole ?? grant!.role;
   if (!seesTeam(actor, patch.team) || !can.giveRole(actor, current) || (patch.role && !can.giveRole(actor, patch.role)))
     throw forbidden();
+  // The role named must be one of this team's: the team in the request is only what the actor says.
+  if (grant && !grant.teams.some((t) => String(t) === patch.team)) throw forbidden();
+  const shared = Boolean(grant?.teams.some((t) => !seesTeam(actor, String(t))));
   if (patch.name) {
     person.name = patch.name;
     await person.save();
@@ -351,6 +354,13 @@ export const changeRole = async (
     if (patch.role && !patch.remove)
       await giveRole(actor, patch.team, { username: person.username, name: person.name, role: patch.role });
     else await dropIfAlone(String(person._id));
+  } else if (grant && shared) {
+    // A role that also covers teams of others: from here it can only be taken off this team.
+    if (patch.active !== undefined && patch.active !== grant.active) throw new AppError('SHARED_ROLE', 409);
+    if (patch.archived) {
+      grant.teams = grant.teams.filter((t) => String(t) !== patch.team);
+      await grant.save();
+    }
   } else if (grant) {
     if (patch.active !== undefined) grant.active = patch.active;
     if (patch.archived !== undefined) grant.archivedAt = patch.archived ? new Date() : null;

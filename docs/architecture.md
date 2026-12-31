@@ -60,9 +60,9 @@ system) - `pages/<Name>/<Name>.tsx` + css module. Tokens are in `theme/tokens.cs
 | `visitor` | אורח | join request | own request |
 | `readonly` | חבר צוות | own team, until the view lock | own tasks, vacation requests, chores when the team allows |
 | `taskAssigner` | משבץ מטלות | granted teams | chores |
-| `readonlyLead` | צופה | granted teams | notes |
+ | `readonlyLead` | צופה | granted teams | nothing |
 | `teamLead` | ראש צוות | own team | everything of the team |
-| `departmentLead` | ראש מחלקה | granted teams | the teams, department shifts, tables |
-| `departmentHead` | אחראי מחלקות | granted teams | the teams, department shifts, tables |
-| `seniorManager` | מנהל בכיר | all teams | all teams, without admin actions |
+| `departmentLead` | ראש מחלקה | granted teams | department shifts, inter-team tables, duty table |
+| `departmentHead` | אחראי מחלקות | granted teams | department shifts, inter-team tables, duty table |
+| `seniorManager` | מנהל בכיר | all teams | department shifts, inter-team tables, duty table |
 | `admin` | אדמין | all | all |

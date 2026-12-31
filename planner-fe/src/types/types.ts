@@ -60,7 +60,6 @@ export interface Contact {
   operator: string;
 }
 export interface Config {
-  termsVersion: string;
   contact: Contact;
   local: boolean;
   idleMinutes: number;
@@ -80,7 +79,6 @@ export interface Me {
   role: Role;
   allTeams: boolean;
   roles: Role[];
-  consent: { version: string; at: string } | null;
   tours: string[];
   config: Config;
 }

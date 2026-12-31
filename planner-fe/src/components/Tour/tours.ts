@@ -4,7 +4,7 @@ import { makeAutoObservable } from 'mobx';
 import { api } from '../../services/api';
 import { ui } from '../../stores/ui.store';
 import type { Me, Role } from '../../types/types';
-import { isLead, seesManagement } from '../../utils/permissions';
+import { seesManagement } from '../../utils/permissions';
 import { KEY_SHIFT } from '../../utils/roster';
 import './tour.css';
 
@@ -147,7 +147,7 @@ export const TOURS: Tour[] = [
       },
       {
         at: `${t('tour-user-row')} ${t('tour-add-task')}`,
-        roles: ['teamLead', 'departmentLead', 'departmentHead', 'seniorManager', 'admin'],
+        roles: ['teamLead', 'admin'],
         title: 'הוספת משימה',
         before: () => clickOn(`${t('tour-user-row')} button[aria-expanded="false"]`),
         text: 'פותח שדה למשימה חדשה. כותבים, ו-Enter שומר ומחכה למשימה הבאה.',
@@ -181,7 +181,7 @@ export const TOURS: Tour[] = [
     match: /\/(shifts|chores|absence|shibutzByUsers)$/,
     done: 'עכשיו אתם מכירים את מסך השיבוצים: הלוח, תצוגת העובדים והשיבוץ.',
     steps: (me) => {
-      const what = isLead(me) || me.role === 'readonlyLead' ? 'משמרת' : 'מטלה';
+      const what = seesManagement(me) ? 'משמרת' : 'מטלה';
       return [
         {
           title: 'מסך השיבוצים',

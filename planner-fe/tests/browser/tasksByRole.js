@@ -7,7 +7,7 @@ const send = (method, url, body) =>
     headers: { 'Content-Type': 'application/json', 'X-Planner': '1' },
     body: JSON.stringify(body),
   });
-export async function run(roles = ['teamLead', 'departmentLead', 'departmentHead', 'seniorManager', 'admin']) {
+export async function run(roles = ['admin']) {
   const res = (window.__tasks = { done: false });
   const features = await import('/tests/browser/features.js');
   await send('POST', '/auth/local', { username: 'demo' });

@@ -12,9 +12,8 @@ import { Assign } from './pages/Assign/Assign';
 import { Compact } from './pages/Compact/Compact';
 import { NotAllowed, NotFound, ServerError } from './pages/Errors/Errors';
 import { Home } from './pages/Home/Home';
-import { Accessibility, Consent, Cookies, Privacy, Terms } from './pages/Legal/Legal';
+import { Accessibility, Cookies, Privacy } from './pages/Legal/Legal';
 import { Login } from './pages/Login/Login';
-import { MyData } from './pages/MyData/MyData';
 import { Training } from './pages/Training/Training';
 import { connectModal, connectNotify } from './services/notify';
 import { startRealtime } from './services/realtime';
@@ -47,7 +46,7 @@ const Notifier = () => {
 };
 const Wait = () => <Skeleton rows={3} height={120} />;
 
-/** Signed in, known, and agreed to the terms. */
+/** Signed in and known. */
 const Private = observer(({ bare = false }: { bare?: boolean }) => {
   const { status } = session;
   useEffect(() => {
@@ -67,13 +66,7 @@ const Private = observer(({ bare = false }: { bare?: boolean }) => {
     case 'visitor':
       return <Navigate to={`/register/${encodeURIComponent(session.visitor!.username)}`} replace />;
     default:
-      return session.me!.consent?.version !== session.me!.config.termsVersion ? (
-        <Consent />
-      ) : bare ? (
-        <Outlet />
-      ) : (
-        <Shell />
-      );
+      return bare ? <Outlet /> : <Shell />;
   }
 });
 /** The server refuses anyway; this spares the person a page of refusals. */
@@ -105,7 +98,6 @@ const ManyTeams = () => {
 
 const router = createBrowserRouter([
   { path: '/privacy', element: <Privacy /> },
-  { path: '/terms', element: <Terms /> },
   { path: '/cookies', element: <Cookies /> },
   { path: '/accessibility', element: <Accessibility /> },
   { path: '/serverError', element: <ServerError /> },
@@ -119,8 +111,6 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <Home /> },
       { path: '/training', element: <Training /> },
-      { path: '/my-data', element: <MyData /> },
-      s('/duty', <Duty />),
       { path: '/taskAssigner/chores', element: <Chores /> },
       { path: '/taskAssigner/shibutzByUsers', element: <Chores /> },
       {
@@ -141,7 +131,7 @@ const router = createBrowserRouter([
       { element: <Allow when={isOverTeams} />, children: [{ path: '/protected/admin/day', element: <ManyTeams /> }] },
       {
         element: <Allow when={isLead} />,
-        children: [s('/protected/tables', <Tables />), s('/protected/duty', <Duty />)],
+        children: [s('/protected/tables', <Tables />), s('/protected/duty', <Duty />), s('/duty', <Duty />)],
       },
       {
         element: <Allow when={isAdmin} />,

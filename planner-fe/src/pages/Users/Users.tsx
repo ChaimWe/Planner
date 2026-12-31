@@ -29,7 +29,7 @@ import { dataStore, useApi } from '../../stores/data.store';
 import { session } from '../../stores/session.store';
 import type { Manager, Member, PersonLite } from '../../types/types';
 import { addDays, fmt, fmtShort, today } from '../../utils/dates';
-import { ROLE_NAMES, canGiveRole, isAdmin, isLead } from '../../utils/permissions';
+import { ROLE_NAMES, canEdit, canGiveRole, isAdmin } from '../../utils/permissions';
 import { TRACK_NAMES } from '../../utils/tracks';
 import { ManagerForm, MemberForm } from './MemberForm';
 import css from './Users.module.css';
@@ -73,7 +73,7 @@ const TABS: { key: Tab; label: string; icon: React.ReactNode }[] = [
 /** `embedded`: inside the team management of the admin, which has its own title and team list. */
 export const Users = observer(({ embedded = false }: { embedded?: boolean }) => {
   const me = session.me!;
-  const mayEdit = isLead(me);
+  const mayEdit = canEdit(me);
   const phone = useIsPhone();
   const { team, ...teamState } = useTeams();
   const [params, setParams] = useSearchParams();

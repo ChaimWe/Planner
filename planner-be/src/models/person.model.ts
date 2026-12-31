@@ -12,7 +12,6 @@ const person = new Schema<Person>({
   endDate: { ...dateText, default: null },
   isMonitor: { type: Boolean, default: false },
   globalRoles: { type: [{ type: String, enum: GLOBAL_ROLES }], default: [] },
-  consent: { type: new Schema({ version: String, at: Date }, { _id: false }), default: null },
   tours: { type: [String], default: [] },
 });
 export const PersonModel = model<Person>('Person', person);

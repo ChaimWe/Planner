@@ -30,6 +30,8 @@ import {
   weekdayOf,
 } from '../../utils/dates';
 import { isAvailable, recurs, staffingOf } from '../../utils/roster';
+import { canEdit } from '../../utils/permissions';
+import { session } from '../../stores/session.store';
 import css from './Tables.module.css';
 
 const DAYS = 14;
@@ -294,7 +296,7 @@ export const Tables = observer(() => {
                           ? `משובץ חלקית, חסרים ${s.staffing - on.length}`
                           : '';
                       const inside = on.map((n, k) => <span key={k}>{n}</span>);
-                      if (!mine(s))
+                      if (!mine(s) || !canEdit(session.me))
                         return (
                           <td key={d}>
                             <span className={css.cell} title={part || undefined}>

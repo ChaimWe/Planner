@@ -156,7 +156,7 @@ test('personal tasks: only their person or a lead, and another worker does not s
       (t: any) => t.id === task.id,
     ),
   );
-  assert.equal((await worker.post(`/assignments/${id}/tasks`, { text: 'x' })).status, 403);
+  assert.equal((await worker.post(`/assignments/${id}/tasks`, { text: 'x', person: workerId })).status, 403);
 });
 test('the view lock hides the roster and the notes from workers only', async () => {
   const d = await day(5);
@@ -210,7 +210,8 @@ test('night duty of a team outside the main departments is still in the duty tab
   const night = shifts.find((x) => x.system === 'nightDuty').id;
   const date = await day(5);
   assert.equal((await change(lead, 'add', night, date, workerId)).data.results[0].ok, true);
-  const r = await worker.get(`/duty?from=${date}&to=${date}`);
+  assert.equal((await worker.get(`/duty?from=${date}&to=${date}`)).status, 403);
+  const r = await lead.get(`/duty?from=${date}&to=${date}`);
   assert.equal(r.data.others.length, 1);
   assert.equal(r.data.others[0].id, teamA);
 });
@@ -240,87 +241,66 @@ test('a vacation: asked by the worker, approved by the lead, on the board, and o
     'HOURS_REQUIRED',
   );
 });
-test('a department head: runs the granted teams and their shared tables, and nothing beyond them', async () => {
-  const give = (c: Client, team: string, username: string, role: string) =>
-    c.post(`/teams/${team}/managers`, { username, name: `Name ${username}`, role });
-  assert.equal((await give(admin, teamA, 'dephead', 'departmentHead')).status, 200);
-  const head = await s.client('dephead');
-  const date = await day(9);
-  const me = (await head.get('/me')).data;
-  assert.equal(me.role, 'departmentHead');
-  assert.equal(me.allTeams, false);
-  assert.deepEqual(
-    (await head.get('/teams')).data.map((t: any) => t.id),
-    [teamA],
-  );
-  // The granted team
-  assert.equal((await change(head, 'add', shift('Day'), date, workerId)).data.results[0].ok, true);
-  const [row] = (await head.get(`/assignments?from=${date}&to=${date}&teams=${teamA}`)).data.assignments;
-  assert.equal((await head.put(`/assignments/${row.id}/lead-note`, { text: 'note' })).status, 200);
-  assert.equal((await head.post('/notes', { team: teamA, date, text: 'hello' })).status, 200);
+test('the roles above a team see it and change nothing in it', async () => {
   assert.equal(
-    (
-      await head.post(`/teams/${teamA}/members`, {
-        username: 'headmate',
-        name: 'Head mate',
-        profession: 'מקצוע 1',
-        section: 'אזור 1',
-      })
-    ).status,
+    (await admin.post(`/teams/${teamA}/managers`, { username: 'dephead', name: 'Name head', role: 'departmentHead' }))
+      .status,
     200,
   );
-  const extra = {
-    kind: 'shift',
-    color: '#445566',
-    startTime: '08:00',
-    endTime: '16:00',
-    teams: [teamA],
-    weekdays: [0],
-  };
-  assert.equal((await head.post('/shifts', { ...extra, title: 'Shared', scope: 'department' })).status, 200);
-  const table = await head.post('/tables', { name: 'Of the head', view: 'grid', teams: [teamA], groups: [] });
-  assert.equal(table.status, 200);
-  assert.equal((await head.del(`/tables/${table.data.id}`)).status, 200);
-  assert.equal((await give(head, teamA, 'sub1', 'departmentLead')).status, 200);
-  assert.equal((await give(head, teamA, 'sub2', 'departmentHead')).status, 200);
+  const head = await s.client('dephead');
+  const date = await day(9);
+  assert.equal((await head.get('/me')).data.role, 'departmentHead');
+  assert.equal((await change(lead, 'add', shift('Day'), date, workerId)).data.results[0].ok, true);
+  const [row] = (await head.get(`/assignments?from=${date}&to=${date}&teams=${teamA}`)).data.assignments;
+  assert.equal((await change(head, 'add', shift('Day'), date, mateId)).data.results[0].code, 'FORBIDDEN');
+  assert.equal((await head.put(`/assignments/${row.id}/lead-note`, { text: 'note' })).status, 403);
+  assert.equal((await head.post(`/assignments/${row.id}/tasks`, { text: 'task', person: workerId })).status, 403);
+  assert.equal((await head.post('/notes', { team: teamA, date, text: 'hello' })).status, 403);
+  assert.equal((await head.patch(`/shifts/${shift('Day')}`, { title: 'Other' })).status, 403);
+  assert.equal((await head.patch(`/teams/${teamA}`, { allowTaskAssign: true })).status, 403);
+  assert.equal(
+    (await head.post(`/teams/${teamA}/managers`, { username: 'sub', name: 'Sub', role: 'readonlyLead' })).status,
+    403,
+  );
   const asked = await worker.post('/vacations', {
     shift: shifts.find((x) => x.system === 'vacation').id,
     team: teamA,
     startDate: await day(20),
     endDate: await day(20),
   });
-  assert.equal(asked.status, 200);
-  assert.equal((await head.put(`/vacations/${asked.data.id}/status`, { status: 'rejected' })).status, 200);
-  const added = await head.post(`/assignments/${row.id}/tasks`, { text: 'task', person: workerId });
-  assert.equal(added.status, 200);
-  assert.equal(
-    (await head.patch(`/assignments/${row.id}/tasks/${added.data.task.id}`, { text: 'other', done: true })).status,
-    200,
-  );
-  assert.equal((await head.del(`/assignments/${row.id}/tasks/${added.data.task.id}`)).status, 200);
-  assert.equal((await other.post(`/assignments/${row.id}/tasks`, { text: 'task' })).status, 403);
-  // Kept for the team lead and the admin, as in the old system
-  assert.equal((await head.patch(`/shifts/${shift('Day')}`, { weight: 2 })).status, 403);
-  // Above the role, or another team
-  for (const role of ['seniorManager', 'admin'])
-    assert.equal((await give(head, teamA, 'sub3', role)).status, 403, role);
-  assert.equal((await head.get('/admin/overview?month=2026-12')).status, 403);
-  assert.equal((await head.post('/teams', { name: 'New', section: 'אזור 1', type: 'web' })).status, 403);
-  assert.equal((await head.post('/shifts', { ...extra, title: 'Zone', scope: 'section', teams: [] })).status, 403);
-  assert.equal((await head.post('/notes', { team: teamB, date, text: 'hello' })).status, 403);
-  assert.equal(
-    (
-      await head.post(`/teams/${teamB}/members`, {
-        username: 'nope',
-        name: 'No pe',
-        profession: 'מקצוע 1',
-        section: 'אזור 1',
-      })
-    ).status,
-    403,
-  );
-  assert.equal((await give(head, teamB, 'sub4', 'readonlyLead')).status, 403);
+  assert.equal((await head.put(`/vacations/${asked.data.id}/status`, { status: 'rejected' })).status, 403);
+  assert.equal((await admin.put(`/vacations/${asked.data.id}/status`, { status: 'rejected' })).status, 200);
+  assert.equal((await head.get(`/duty?from=${date}&to=${date}`)).status, 200);
   assert.equal((await head.get(`/assignments?from=${date}&to=${date}&teams=${teamB}`)).status, 403);
+});
+test('a general task comes only from the daily list of the shift', async () => {
+  const date = await day(10);
+  await change(lead, 'add', shift('Day'), date, workerId);
+  const id = (await lead.get(`/assignments?from=${date}&to=${date}`)).data.assignments[0].id;
+  assert.equal((await lead.post(`/assignments/${id}/tasks`, { text: 'general' })).status, 400);
+  await m.AssignmentModel.updateOne({ _id: id }, { $push: { tasks: { person: null, text: 'daily', done: false } } });
+  const general = (await m.AssignmentModel.findById(id).lean())!.tasks.find((t) => !t.person)!._id;
+  for (const c of [lead, admin]) {
+    assert.equal((await c.patch(`/assignments/${id}/tasks/${general}`, { text: 'x' })).status, 403);
+    assert.equal((await c.del(`/assignments/${id}/tasks/${general}`)).status, 403);
+  }
+  assert.equal((await worker.patch(`/assignments/${id}/tasks/${general}`, { done: true })).status, 200);
+});
+test('a team lead touches only the roles of their own team', async () => {
+  const give = (team: string) =>
+    admin.post(`/teams/${team}/managers`, { username: 'both', name: 'Of both', role: 'readonlyLead' });
+  await give(teamB);
+  const find = async () => (await m.GrantModel.findOne({ role: 'readonlyLead', teams: teamB }).lean())!;
+  const id = String((await find())._id);
+  const patch = (body: object) => lead.patch(`/managers/${id}`, { team: teamA, ...body });
+  assert.equal((await patch({ active: false })).status, 403);
+  await give(teamA);
+  assert.equal((await patch({ active: false })).data.code, 'SHARED_ROLE');
+  assert.equal((await patch({ archived: true })).status, 200);
+  const after = await find();
+  assert.deepEqual(after.teams.map(String), [teamB]);
+  assert.equal(after.archivedAt ?? null, null);
+  assert.equal(after.active, true);
 });
 test('roles: nobody gives a role above their own, and the only lead stays', async () => {
   assert.equal(
@@ -393,27 +373,6 @@ test('a finished tour is remembered for the person, and only known tours', async
   await c.put('/me/tours', { id: 'home' });
   assert.deepEqual((await c.get('/me')).data.tours, ['home']);
   assert.equal((await c.put('/me/tours', { id: 'other' })).status, 400);
-});
-test('my data: everything about me and nothing about another person', async () => {
-  const { status, data } = await (await s.client('worker')).get('/me/data');
-  assert.equal(status, 200);
-  assert.equal(data.person.username, 'worker');
-  assert.equal(data.teams[0].team, 'Alpha');
-  assert.ok(!JSON.stringify(data).includes(mateId));
-});
-test('deleting my data leaves nothing with my id', async () => {
-  const c = await s.client('worker');
-  assert.equal((await c.del('/me')).status, 200);
-  assert.equal(await m.PersonModel.countDocuments({ username: 'worker' }), 0);
-  for (const [model, q] of [
-    [m.MemberModel, { person: workerId }],
-    [m.VacationModel, { person: workerId }],
-    [m.AssignmentModel, { people: workerId }],
-    [m.AssignmentModel, { 'tasks.person': workerId }],
-    [m.SessionModel, { person: workerId }],
-  ] as const) {
-    assert.equal(await (model as any).countDocuments(q), 0, model.modelName);
-  }
 });
 test('archiving a shift clears the days after today and keeps the past', async () => {
   const past = await day(-1);

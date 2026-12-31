@@ -99,7 +99,7 @@ The audit at the end of the build runs against this file. `[x]` = built **and** 
 | Legal footer on every page | A line with the date, who is on shift now and waiting requests | Owner's request: an internal system |
 | Any worker shift can be put on a day it is not defined for | Refused (`SHIFT_NOT_ON_DAY`) | The board had shifts nobody defined |
 | "יצירת טבלה" on the day screen, "בחירה של כמה" | "לוח משולב חדש"; several cards are chosen by the square in the head of a card, or by the head of a day | The names did not say what they do |
-| - | Policy, terms, cookies, accessibility pages; deletion of personal data; word filter and report | Iron rules 1, 5, 13, 17 |
+| - | Policy, cookies, accessibility pages; word filter and report | Iron rules 1, 13, 17 |
 
 ## 12. Texts that arrived garbled in the source
 

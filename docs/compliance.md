@@ -1,6 +1,6 @@
 # Iron rules
 
-The rules the owner set for every project, and where Planner stands on 30/12/2026. This is the engineering side. It is not legal advice: what the law requires of this service is for the owner's lawyer to say.
+The rules the owner set for every project, and where Planner stands on 31/12/2026. This is the engineering side. It is not legal advice: what the law requires of this service is for the owner's lawyer to say.
 
 - Every plan ends with "Iron rules touched: <ids>" or "none". `npm run verify` and the touched rows are checked before a push.
 - Status words: _Met_ (checked), _Partial_, _Gap_ (not done), _Not yet_ (the situation does not exist; the row says what happens when it does).
@@ -9,16 +9,16 @@ The rules the owner set for every project, and where Planner stands on 30/12/202
 
 | Id | Rule | Status | How it is met, or what is missing | How to check |
 | --- | --- | --- | --- | --- |
-| L1 | Privacy policy | Partial | `/privacy`, open without signing in. By the owner's decision (30/12/2026) there is no legal footer, because the system is internal and not on the public internet; the page is reached from the personal menu, from the agreement at first entry and from the forms. The operator's details and a lawyer's reading are missing | Open the page |
-| L2 | Terms of use | Partial | `/terms`, with a version and a minimum age. Lawyer's reading is missing | Open the page |
+| L1 | Privacy policy | Partial | `/privacy`, open without signing in. By the owner's decision (30/12/2026) there is no legal footer, because the system is internal and not on the public internet; the page is reached from the personal menu and from the forms. The operator's details and a lawyer's reading are missing | Open the page |
+| L2 | Terms of use | Gap, by the owner's decision (31/12/2026) | There are no terms of use | - |
 | L3 | Cookies policy | Met | `/cookies` lists the session cookie and the display settings by their real names | Compare with the browser's storage |
 | L4 | Cookie consent | Met, by not needing one | Nothing beyond what is necessary is stored. Before any analytics or outside script, consent and text come first, in the same change | Browser storage and network |
-| L5 | Notice at every form, consent recorded | Met | First entry asks for agreement and saves the version and time. The vacation, member and join-request forms link to the policy | Sign in as a new person; `people.consent` |
+| L5 | Notice at every form, consent recorded | Partial, by the owner's decision (31/12/2026) | The vacation, member and join-request forms link to the policy. Nothing asks for agreement and none is recorded | Open the forms |
 | L6 | Tracking | Met | None | Network list: only our own address |
 | L7 | Third-party embeds | Met | None. Fonts, icons and videos come from our server; the CSP refuses other hosts | `middlewares/security.ts` |
 | L8 | Only needed data | Met | Every field and its reason are in `data-model.md`; unknown fields are refused | API tests, "unknown fields" |
-| L9 | Deleting the account and data | Met | `/my-data`: download a copy, or delete. Night copies drop the person after 14 days | API tests, "deleting my data" |
-| L10 | Minimum age | Partial | 18 is stated and accepted. The number is ours; the owner must confirm it | `MIN_AGE` in `Legal.tsx` |
+| L9 | Deleting the account and data | Gap, by the owner's decision (31/12/2026) | People cannot download or delete their own data. The admin can delete a member for good, which erases a person with no other place in the system. A request goes to the support address on `/privacy`. There is no way to produce a copy | API tests; the Users page as admin |
+| L10 | Minimum age | Gap, by the owner's decision (31/12/2026) | It was stated in the terms, which were removed | - |
 | L11 | Real business details | Gap | Read from the server settings. While empty, the pages say "not set yet"; nothing is invented | `OPERATOR_DETAILS`, `CONTACT_*` |
 | L12 | Local law | Gap | Database registration and employee-data rules: a lawyer | - |
 
@@ -72,7 +72,7 @@ The rules the owner set for every project, and where Planner stands on 30/12/202
 
 | Row | Where (`roadmap.md`) |
 | --- | --- |
-| L1, L2, L10, L12 | P2 |
+| L1, L12 | P2 |
 | L11, A6 | P1 |
 | C3 | P4 |
 | A1 | P6 |

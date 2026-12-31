@@ -23,7 +23,7 @@ import { ui } from '../../stores/ui.store';
 import type { Vacation } from '../../types/types';
 import { shiftVars } from '../../utils/color';
 import { DATE_FORMAT, fmt, fmtRange, iso, today, type Dayjs } from '../../utils/dates';
-import { canDecideVacation, isOverTeams } from '../../utils/permissions';
+import { canDecideVacation } from '../../utils/permissions';
 import { Empty } from '../common/Empty';
 import { Ready } from '../common/Ready';
 import { HolidayVacations } from './HolidayVacations';
@@ -215,7 +215,7 @@ const NewRequest = observer(({ done }: { done: () => void }) => {
         </div>
       )}
       <p className={css.hint}>
-        הבקשה והפירוט יוצגו לראש הצוות ולמנהלים שמעליו. לא חייבים לכתוב סיבה, ועדיף לא לכתוב פרטים רפואיים.{' '}
+        הבקשה והפירוט יוצגו לראש הצוות ולמנהלים. לא חייבים לכתוב סיבה, ועדיף לא לכתוב פרטים רפואיים.{' '}
         <Link to="/privacy" onClick={() => ui.open(null)}>
           מדיניות הפרטיות
         </Link>
@@ -297,7 +297,7 @@ const Card = observer(({ v, color }: { v: Vacation; color?: string }) => {
             {v.decidedAt && <span className={css.hint}>בתאריך {fmt(v.decidedAt)}</span>}
           </p>
         )}
-        {v.mayDecide && v.description && v.person !== session.me?.id && (
+        {v.description && v.person !== session.me?.id && (
           <Button
             size="small"
             type="text"
@@ -352,8 +352,8 @@ export const VacationsDialog = observer(({ tab, close }: { tab?: string; close: 
   const all = useApi<Vacation[]>(team ? '/vacations' : null, 'vacations');
   const kinds = useShifts(all.data?.length ? [...new Set(all.data.map((v) => v.team))] : undefined);
   const colorOf = (v: Vacation) => kinds.data?.find((s) => s.id === v.shift)?.color;
-  // A manager above teams has no team to ask for a vacation in.
-  const mayAsk = !isOverTeams(me) && me.role !== 'readonlyLead' && me.role !== 'taskAssigner';
+  // The roles above the team have no team to ask for a vacation in.
+  const mayAsk = me.role === 'readonly' || me.role === 'teamLead';
   const [now, setNow] = useState(tab ?? (decides ? 'approve' : mayAsk ? 'new' : 'history'));
   const waiting = (all.data ?? []).filter((v) => v.status === 'pending');
   const decided = (all.data ?? []).filter((v) => v.status !== 'pending' || !decides);

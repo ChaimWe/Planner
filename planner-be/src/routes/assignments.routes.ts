@@ -47,7 +47,7 @@ assignmentsRouter.post(
   '/:id/tasks',
   validate({
     params: idParam,
-    body: Joi.object({ text: text(30).min(1).required(), person: id.allow(null).default(null) }),
+    body: Joi.object({ text: text(30).min(1).required(), person: id.required() }),
   }),
   handle((r) => s.addTask(r.actor, r.params.id, r.body.text, r.body.person)),
 );

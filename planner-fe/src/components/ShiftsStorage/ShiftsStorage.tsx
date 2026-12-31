@@ -6,7 +6,7 @@ import { session } from '../../stores/session.store';
 import type { Kind } from '../../types/types';
 import { shiftVars } from '../../utils/color';
 import { fmtTimes } from '../../utils/dates';
-import { isLead } from '../../utils/permissions';
+import { canEdit } from '../../utils/permissions';
 import { KIND_NAMES, byOrder } from '../../utils/roster';
 import { Ready } from '../common/Ready';
 import { Pickable } from '../RosterDnd/RosterDnd';
@@ -43,7 +43,7 @@ export const ShiftsStorage = observer(({ kind }: { kind: Kind }) => {
             <p className={`${css.empty} ${css.storage}`}>
               <span>
                 אין {KIND_NAMES[kind]} לשיבוץ
-                {isLead(session.me) && (
+                {canEdit(session.me) && (
                   <>
                     . <Link to="/protected/config">הוספה בהגדרות הצוות</Link>
                   </>

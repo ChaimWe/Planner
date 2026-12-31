@@ -96,7 +96,6 @@ export interface Person {
   endDate?: string | null;
   isMonitor: boolean;
   globalRoles: GlobalRole[];
-  consent?: { version: string; at: Date } | null;
   /** Guided tours already seen, so they do not start again. */ tours: string[];
 }
 export interface Member {

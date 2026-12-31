@@ -13,23 +13,27 @@ const actor = (role: Role, teams = [T]): Actor => ({
   isMonitor: false,
 });
 const who = (fn: (a: Actor) => boolean) => ROLES.filter((r) => fn(actor(r)));
+const EDITORS = ['teamLead', 'admin'];
 const LEADS = ['teamLead', 'departmentLead', 'departmentHead', 'seniorManager', 'admin'];
 const closed = { allowTaskAssign: false };
 const open = { allowTaskAssign: true };
 
 /** The table of roles and actions. A change here is a change of permissions: it must be on purpose. */
 const TABLE: [string, (a: Actor) => boolean, string[]][] = [
-  ['assign a shift', (a) => can.assign(a, T, 'shift', open), LEADS],
-  ['assign an absence', (a) => can.assign(a, T, 'absence', open), LEADS],
-  ['assign a chore', (a) => can.assign(a, T, 'chore', closed), ['taskAssigner', ...LEADS]],
+  ['assign a shift', (a) => can.assign(a, T, 'shift', open), EDITORS],
+  ['assign an absence', (a) => can.assign(a, T, 'absence', open), EDITORS],
+  ['assign a chore', (a) => can.assign(a, T, 'chore', closed), ['taskAssigner', ...EDITORS]],
   [
     'assign a chore where the team allows it',
     (a) => can.assign(a, T, 'chore', open),
-    ['readonly', 'taskAssigner', ...LEADS],
+    ['readonly', 'taskAssigner', ...EDITORS],
   ],
-  ['manage tasks', (a) => can.manageTasks(a, T), LEADS],
-  ['write notes', (a) => can.writeNotes(a, T), LEADS],
-  ['manage a team shift', (a) => can.manageShift(a, 'team', [T]), LEADS],
+  ['manage tasks', (a) => can.manageTasks(a, T), EDITORS],
+  ['write the lead note', (a) => can.writeLeadNote(a, T), EDITORS],
+  ['write notes', (a) => can.writeNotes(a, T), EDITORS],
+  ['manage a team shift', (a) => can.manageShift(a, 'team', [T]), EDITORS],
+  ['change team settings', (a) => can.editTeamSettings(a, T), EDITORS],
+  ['read the duty table', (a) => can.readDuty(a), LEADS],
   [
     'manage a department shift',
     (a) => can.manageShift(a, 'department', [T]),
@@ -38,23 +42,16 @@ const TABLE: [string, (a: Actor) => boolean, string[]][] = [
   ['manage a section shift', (a) => can.manageShift(a, 'section', []), ['admin']],
   ['set a weight', (a) => can.setWeight(a), ['teamLead', 'admin']],
   ['delete for ever', (a) => can.deleteForever(a), ['admin']],
-  ['manage members', (a) => can.manageMembers(a, T), LEADS],
+  ['manage members', (a) => can.manageMembers(a, T), EDITORS],
   ['administer', (a) => can.administer(a), ['admin']],
   ['read tables', (a) => can.readTables(a), LEADS],
   ['manage tables', (a) => can.manageTables(a), ['departmentLead', 'departmentHead', 'seniorManager', 'admin']],
-  [
-    'decide a vacation',
-    (a) => can.decideVacation(a, T),
-    ['teamLead', 'departmentLead', 'departmentHead', 'seniorManager'],
-  ],
+  ['decide a vacation', (a) => can.decideVacation(a, T), EDITORS],
   ['make an admin', (a) => can.giveRole(a, 'admin'), ['admin']],
-  ['make a senior manager', (a) => can.giveRole(a, 'seniorManager'), ['seniorManager', 'admin']],
-  [
-    'make a department lead',
-    (a) => can.giveRole(a, 'departmentLead'),
-    ['departmentLead', 'departmentHead', 'seniorManager', 'admin'],
-  ],
-  ['make a department head', (a) => can.giveRole(a, 'departmentHead'), ['departmentHead', 'seniorManager', 'admin']],
+  ['make a senior manager', (a) => can.giveRole(a, 'seniorManager'), ['admin']],
+  ['make a department lead', (a) => can.giveRole(a, 'departmentLead'), ['admin']],
+  ['make a department head', (a) => can.giveRole(a, 'departmentHead'), ['admin']],
+  ['make a team lead', (a) => can.giveRole(a, 'teamLead'), EDITORS],
   [
     'write the night duty',
     (a) => can.editDuty(a, 'dutyNight'),

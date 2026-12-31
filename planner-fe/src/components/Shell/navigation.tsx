@@ -44,12 +44,12 @@ export const navFor = (me: Me, teams: Team[]): NavItem[] => {
       : {}),
   };
   const duty: NavItem = {
-    to: isLead(me) ? '/protected/duty' : '/duty',
+    to: '/protected/duty',
     label: 'טבלת תורנים',
     icon: <BsPhone />,
     match: ['/duty', '/protected/duty'],
   };
-  const main = teams.some((t) => t.section === MAIN_SECTION);
+  const main = isLead(me) && teams.some((t) => t.section === MAIN_SECTION);
   const users = ui.assignView === 'users';
   if (!seesManagement(me)) {
     return [
@@ -64,7 +64,6 @@ export const navFor = (me: Me, teams: Team[]): NavItem[] => {
             },
           ]
         : []),
-      ...(main ? [duty] : []),
     ];
   }
   return [

@@ -5,7 +5,7 @@ time zone can move it.
 
 | Collection | Holds | Unique | Replaces |
 | --- | --- | --- | --- |
-| `people` | one record per human: username, name, contact, HR details, organisation-wide roles, consent | username | `User` (duplicated per role) |
+| `people` | one record per human: username, name, contact, HR details, organisation-wide roles | username | `User` (duplicated per role) |
 | `members` | a person in a team as a worker: `readonly` or `teamLead`, profession, on-call and its dates, vacation track, archive | team + person | `User.teamViewPermissions/archive/activeDates` |
 | `grants` | a management role over teams: departmentLead, departmentHead, readonlyLead, taskAssigner | person + role | the other `User` copies |
 | `teams` | name, section, type, department, view lock, permissions | name | `Team` (without member lists) |
@@ -28,7 +28,6 @@ Relations point one way only (member -> team, team -> department, assignment -> 
 | people.name, username | identity | shown on the roster, sign-in | yes |
 | people.workId, phone | contact | reach the person on duty (phone only to leads and managers) | yes |
 | people.gender, level, endDate | HR | admin statistics only, as counts | yes |
-| people.consent | evidence | which version was accepted and when | yes |
 | people.tours | preference | which guided tours were finished, so they are not offered again on another device | yes |
 | members.* | work | the roster | yes |
 | assignments.people | work | who works when | yes, taken out of every assignment |

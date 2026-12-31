@@ -1,17 +1,12 @@
-import { Button, Checkbox } from 'antd';
 import { observer } from 'mobx-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LegalLinks } from '../../components/Shell/Shell';
-import { api } from '../../services/api';
-import { errorText } from '../../services/errors';
-import { notify } from '../../services/notify';
 import { dataStore, useApi } from '../../stores/data.store';
 import { session } from '../../stores/session.store';
 import type { Contact } from '../../types/types';
 import css from './Legal.module.css';
 
-export const MIN_AGE = 18;
 /** These pages are open before signing in, so the details are read from the sign-in address then. */
 const contact = (): Contact | undefined =>
   (session.me ?? session.visitor)?.config.contact ?? dataStore.entry('/auth/options', []).data?.contact;
@@ -39,7 +34,7 @@ const Page = observer(({ title, children }: { title: string; children: ReactNode
           <Link to="/">חזרה ל-Planner</Link>
         </p>
         <h1>{title}</h1>
-        <p className={css.muted}>גרסה מ-30/12/2026</p>
+        <p className={css.muted}>גרסה מ-31/12/2026</p>
         {children}
       </main>
       <LegalLinks />
@@ -86,17 +81,12 @@ export const Privacy = observer(() => (
           <tr>
             <th scope="row">בקשות חופשה והתיאור שלהן</th>
             <td>אישור החופשה</td>
-            <td>אתם ומי שמאשר</td>
+            <td>אתם והמנהלים</td>
           </tr>
           <tr>
             <th scope="row">הודעות שכתבתם</th>
             <td>תקשורת בצוות</td>
             <td>חברי הצוות והמנהלים</td>
-          </tr>
-          <tr>
-            <th scope="row">מועד אישור התנאים</th>
-            <td>תיעוד ההסכמה</td>
-            <td>המערכת בלבד</td>
           </tr>
         </tbody>
       </table>
@@ -115,36 +105,12 @@ export const Privacy = observer(() => (
     </p>
     <h2>הזכויות שלכם</h2>
     <ul>
-      <li>
-        לקבל עותק של המידע, או למחוק אותו, בדף <Link to="/my-data">המידע שלי</Link>.
-      </li>
       <li>לתקן פרט שגוי, דרך ראש הצוות.</li>
       <li>
-        לשאול כל שאלה: <Mail to={contact()?.support} what="כתובת לפניות" />.
+        לבקש לראות את המידע או למחוק אותו, ולשאול כל שאלה: <Mail to={contact()?.support} what="כתובת לפניות" />.
       </li>
     </ul>
     <p>אחרי מחיקה, המידע עוד יכול להופיע בגיבויים עד שהם מתחלפים. נשמרים 14 הגיבויים האחרונים, גיבוי אחד בכל לילה.</p>
-  </Page>
-));
-export const Terms = observer(() => (
-  <Page title="תנאי שימוש">
-    <p>
-      השימוש ב-Planner מיועד לעובדי הארגון ולמי שהארגון נתן לו גישה. מפעיל המערכת: <Operator />.
-    </p>
-    <h2>גיל</h2>
-    <p>השימוש מותר מגיל {MIN_AGE} ומעלה.</p>
-    <h2>שימוש הוגן</h2>
-    <ul>
-      <li>הכניסה היא אישית. אין להשתמש במשתמש של אדם אחר.</li>
-      <li>הטקסטים שאתם כותבים נראים לחברי הצוות. אין לכתוב דברים פוגעניים, ואין לכתוב מידע רפואי או אישי של אחרים.</li>
-      <li>אפשר לדווח על טקסט פוגעני בכפתור הדיווח שלידו. אדמין יכול למחוק אותו.</li>
-    </ul>
-    <h2>אחריות</h2>
-    <p>הלוח הוא כלי עזר לתכנון. שינוי של הרגע האחרון כדאי לוודא גם מול ראש הצוות.</p>
-    <h2>תשלום</h2>
-    <p>השימוש ללא תשלום.</p>
-    <h2>שינויים</h2>
-    <p>אם התנאים ישתנו, נציג אותם שוב ונבקש אישור מחדש.</p>
   </Page>
 ));
 export const Cookies = observer(() => (
@@ -222,64 +188,3 @@ export const Accessibility = observer(() => (
     </p>
   </Page>
 ));
-
-/** Before the first use, and again when the texts change. */
-export const Consent = observer(() => {
-  const me = session.me!;
-  const [age, setAge] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    document.title = 'לפני שמתחילים - Planner';
-  }, []);
-  const agree = async () => {
-    if (!age) {
-      setError('כדי להמשיך, סמנו שקראתם ושאתם מסכימים.');
-      document.getElementById('agree')?.focus();
-      return;
-    }
-    setBusy(true);
-    try {
-      await api.put('/me/consent', { version: me.config.termsVersion });
-      await session.load();
-    } catch (e) {
-      setError(errorText(e));
-      setBusy(false);
-    }
-  };
-  return (
-    <main className={css.center}>
-      <div className={css.box}>
-        <h1>{me.consent ? 'התנאים עודכנו' : `שלום ${me.name}, לפני שמתחילים`}</h1>
-        <p>Planner שומר את השם שלכם, פרטי הקשר, השיבוצים והבקשות, כדי לנהל את לוח הצוות. אין באתר פרסום או מעקב.</p>
-        <Checkbox
-          id="agree"
-          className={css.check}
-          checked={age}
-          aria-describedby="agree-error"
-          onChange={(e) => {
-            setAge(e.target.checked);
-            setError('');
-          }}
-        >
-          אני בגיל {MIN_AGE} ומעלה, קראתי את <Link to="/privacy">מדיניות הפרטיות</Link> ואני מסכים או מסכימה ל
-          <Link to="/terms">תנאי השימוש</Link>
-        </Checkbox>
-        {error && (
-          <p id="agree-error" role="alert" className={css.error}>
-            {error}
-          </p>
-        )}
-        <div className={css.actions}>
-          <Button type="primary" loading={busy} onClick={agree}>
-            המשך ל-Planner
-          </Button>
-          <Button type="text" onClick={() => session.signOut().catch(notify.error)}>
-            יציאה
-          </Button>
-        </div>
-      </div>
-      <LegalLinks />
-    </main>
-  );
-});

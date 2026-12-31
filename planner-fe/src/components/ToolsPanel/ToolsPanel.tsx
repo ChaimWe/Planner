@@ -12,7 +12,7 @@ import { ui } from '../../stores/ui.store';
 import type { Kind, Team, Vacation } from '../../types/types';
 import { shiftVars } from '../../utils/color';
 import { DATE_FORMAT, dayjs, fmtTimes, iso, today } from '../../utils/dates';
-import { canDecideVacation, isLead, isOverTeams } from '../../utils/permissions';
+import { canAssign, canDecideVacation, canEdit, isOverTeams } from '../../utils/permissions';
 import { KEY_SHIFTS, byOrder } from '../../utils/roster';
 import { MiniCalendar } from '../common/MiniCalendar';
 import { Pop } from '../common/Pop';
@@ -24,7 +24,7 @@ import { WorkerStats } from '../WorkerStats/WorkerStats';
 import css from './ToolsPanel.module.css';
 
 const NONE =
-  /^\/(duty|protected\/(duty|tables|users|config|adminPage|notes)|private\/|training|electron|my-data|privacy|terms|cookies|accessibility)/;
+  /^\/(duty|protected\/(duty|tables|users|config|adminPage|notes)|private\/|training|electron|privacy|cookies|accessibility)/;
 export const hasTools = (path: string) => !NONE.test(path);
 
 const TeamSwitches = observer(({ team, users }: { team: Team; users: boolean }) => {
@@ -215,23 +215,26 @@ export const ToolsPanel = observer(({ path }: { path: string }) => {
       </div>
     );
   const users = board === 'shibutzByUsers';
+  // Whoever may not put anyone on this board gets nothing here to pick up.
+  const kind = board === 'chores' ? 'chore' : board === 'absence' ? 'absence' : 'shift';
+  const assigns = board !== undefined && canAssign(me, kind, team);
+  // A worker's home page has the sidebar of the original: no list of people, and the four cards under the filter.
+  const worker = path === '/' && me.role === 'readonly';
   return (
     <div className={css.stack}>
       <TeamPicker />
-      {path === '/' && me.role === 'readonly' && <WorkerStats />}
       <MiniCalendar />
-      {board !== undefined && !users && (
-        <ShiftsStorage kind={board === 'chores' ? 'chore' : board === 'absence' ? 'absence' : 'shift'} />
-      )}
+      {assigns && !users && <ShiftsStorage kind={kind} />}
       {!board && !path.includes('excel') && !path.includes('statistics') && <ShiftFilter />}
-      {!users && (
+      {worker && <WorkerStats />}
+      {!users && !worker && (
         <div className={css.grow}>
-          <PeopleList mode={path.includes('excel') ? 'list' : board ? 'assign' : 'filter'} />
+          <PeopleList mode={path.includes('excel') || (board && !assigns) ? 'list' : board ? 'assign' : 'filter'} />
         </div>
       )}
       {users && <TeamShifts choresOnly={path.startsWith('/taskAssigner')} />}
       {board
-        ? isLead(me) && team && <TeamSwitches key={team.id} team={team} users={users} />
+        ? canEdit(me) && team && <TeamSwitches key={team.id} team={team} users={users} />
         : /^\/(protected\/mainpage)?$/.test(path) && <VacationButton team={team} />}
       {sign}
     </div>

@@ -11,7 +11,7 @@ import { session } from '../../stores/session.store';
 import { ui } from '../../stores/ui.store';
 import type { Note } from '../../types/types';
 import { dayjs } from '../../utils/dates';
-import { isLead } from '../../utils/permissions';
+import { canEdit } from '../../utils/permissions';
 import { Avatar } from '../common/Avatar';
 import { Ready } from '../common/Ready';
 import css from './NotesPanel.module.css';
@@ -23,7 +23,7 @@ export const NotesPanel = observer(
     const [editing, setEditing] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
     const list = useRef<HTMLUListElement>(null);
-    const mayWrite = isLead(session.me);
+    const mayWrite = canEdit(session.me);
     const rows = notes.data ?? [];
     useEffect(() => {
       list.current?.scrollTo({ top: list.current.scrollHeight });

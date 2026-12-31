@@ -32,7 +32,7 @@ import {
   today,
   weekdayOf,
 } from '../../utils/dates';
-import { canAssign } from '../../utils/permissions';
+import { canAssign, seesManagement } from '../../utils/permissions';
 import { KIND_NAMES, KIND_ONE, isAvailable, slotsOf, type Slot } from '../../utils/roster';
 import css from './Assign.module.css';
 
@@ -202,9 +202,7 @@ export const Assign = observer(() => {
   const kind = KIND_OF[last] ?? 'shift';
   const me = session.me!;
   const { team, from, to } = board;
-  const kinds = (['shift', 'chore', 'absence'] as Kind[]).filter(
-    (k) => me.role === 'readonlyLead' || canAssign(me, k, team),
-  );
+  const kinds = (['shift', 'chore', 'absence'] as Kind[]).filter((k) => seesManagement(me) || canAssign(me, k, team));
   const editable = canAssign(me, kind, team);
   const base = pathname.startsWith('/taskAssigner') ? '/taskAssigner' : '/protected';
   const go = (users: boolean, k: Kind = kind) => {

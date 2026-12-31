@@ -5,7 +5,6 @@ import {
   LogoutOutlined,
   MenuOutlined,
   PlayCircleOutlined,
-  SafetyOutlined,
   TableOutlined,
 } from '@ant-design/icons';
 import { Button, Drawer, Switch, Tooltip } from 'antd';
@@ -41,7 +40,6 @@ import css from './Shell.module.css';
 export const LegalLinks = () => (
   <nav className={css.links} aria-label="מידע משפטי">
     <Link to="/privacy">מדיניות פרטיות</Link>
-    <Link to="/terms">תנאי שימוש</Link>
     <Link to="/cookies">עוגיות</Link>
     <Link to="/accessibility">הצהרת נגישות</Link>
   </nav>
@@ -207,13 +205,9 @@ const UserMenu = observer(({ close, phone = false }: { close?: () => void; phone
         <DownloadOutlined aria-hidden="true" />
         תצוגה יומית קטנה
       </Link>
-      <Link className={css.menuItem} to="/my-data" onClick={close}>
-        <SafetyOutlined aria-hidden="true" />
-        המידע שלי
-      </Link>
       <Link className={css.menuItem} to="/accessibility" onClick={close}>
         <InfoCircleOutlined aria-hidden="true" />
-        נגישות, פרטיות ותנאים
+        נגישות ופרטיות
       </Link>
       <button type="button" className={css.menuItem} onClick={signOut}>
         <LogoutOutlined aria-hidden="true" />

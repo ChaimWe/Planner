@@ -16,10 +16,11 @@ after(async () => {
 });
 
 test('a copy brings back what was there, with the same ids and types, and signs nobody in', async () => {
-  const { PersonModel, SessionModel } = await import('../src/models');
+  const { GrantModel, PersonModel, SessionModel } = await import('../src/models');
   const { backUp, restore } = await import('../src/services/backup.service');
   const at = new Date('2026-12-30T10:00:00Z');
-  const p = await PersonModel.create({ username: 'kept', name: 'Kept', consent: { version: '1', at } });
+  const p = await PersonModel.create({ username: 'kept', name: 'Kept' });
+  await GrantModel.create({ person: p._id, role: 'readonlyLead', teams: [], archivedAt: at });
   const { file } = await backUp(dir);
   await PersonModel.deleteMany({});
   await PersonModel.create({ username: 'later', name: 'Later' });
@@ -29,7 +30,7 @@ test('a copy brings back what was there, with the same ids and types, and signs 
   const all = await PersonModel.find().lean();
   assert.equal(all.length, 1);
   assert.equal(String(all[0]._id), String(p._id));
-  assert.equal(all[0].consent!.at.getTime(), at.getTime());
+  assert.equal((await GrantModel.findOne().lean())!.archivedAt!.getTime(), at.getTime());
   assert.equal(await SessionModel.countDocuments(), 0);
 });
 test('old copies are removed, and other files in the folder stay', async () => {

@@ -17,11 +17,11 @@ import { ui } from '../../stores/ui.store';
 import type { Assignment, PersonLite, Shift, Task } from '../../types/types';
 import { shiftVars } from '../../utils/color';
 import { fmtDay, fmtTimes } from '../../utils/dates';
-import { canManageTasks, isLead } from '../../utils/permissions';
+import { canEdit, canManageTasks, seesManagement } from '../../utils/permissions';
 import { Avatar } from '../common/Avatar';
 import css from './TaskPanel.module.css';
 
-const NewTask = ({ assignment, person, label }: { assignment: Assignment; person: string | null; label: string }) => {
+const NewTask = ({ assignment, person, label }: { assignment: Assignment; person: string; label: string }) => {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const add = () => {
@@ -167,7 +167,7 @@ export const TaskPanel = observer(
     people: PersonLite[];
   }) => {
     const me = session.me!;
-    const lead = isLead(me);
+    const lead = canEdit(me);
     const manage = canManageTasks(me);
     const [note, setNote] = useState(assignment?.leadNote ?? '');
     useEffect(() => setNote(assignment?.leadNote ?? ''), [assignment?.leadNote, assignment?.id]);
@@ -176,7 +176,7 @@ export const TaskPanel = observer(
     );
     const general = assignment?.tasks.filter((t) => !t.person) ?? [];
     const mine = assignment?.people.includes(me.id) ?? false;
-    const seesAll = manage || lead || me.role === 'readonlyLead';
+    const seesAll = seesManagement(me);
     const [turned, setTurned] = useState<Record<string, boolean>>({});
     const saveNote = () => {
       if (assignment && note.trim() !== assignment.leadNote) void saveLeadNote(assignment, note.trim());
@@ -227,7 +227,7 @@ export const TaskPanel = observer(
           </div>
           {!assignment && lead && (
             <div>
-              <Button onClick={() => ensureAssignment(shift.id, date)}>פתיחת המשמרת להוספת משימות</Button>
+              <Button onClick={() => ensureAssignment(shift.id, date)}>פתיחת המשמרת להוספת הערה</Button>
             </div>
           )}
           {assignment && (
@@ -236,13 +236,12 @@ export const TaskPanel = observer(
               {general.length ? (
                 <ul className={`plain-list ${css.tasks}`}>
                   {general.map((t) => (
-                    <TaskRow key={t.id} assignment={assignment} task={t} mayTick={manage || mine} mayManage={manage} />
+                    <TaskRow key={t.id} assignment={assignment} task={t} mayTick={manage || mine} mayManage={false} />
                   ))}
                 </ul>
               ) : (
                 <p className={css.muted}>אין משימות כלליות</p>
               )}
-              {manage && <NewTask assignment={assignment} person={null} label="הוספת משימה כללית" />}
             </section>
           )}
           {here.length ? (

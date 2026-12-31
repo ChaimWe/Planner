@@ -168,10 +168,11 @@ export const setLeadNote = async (actor: Actor, id: string, text: string) => {
 const mayManageTasks = (actor: Actor, a: Assignment) => a.teams.some((t) => can.manageTasks(actor, String(t)));
 const onShift = (actor: Actor, a: Assignment) => a.people.some((p) => String(p) === actor.personId);
 
-export const addTask = async (actor: Actor, id: string, text: string, person: string | null) => {
+/** A task of one person. The general ones come only from the shift's daily list, in the team settings. */
+export const addTask = async (actor: Actor, id: string, text: string, person: string) => {
   const a = await load(id);
   if (!mayManageTasks(actor, a)) throw forbidden();
-  if (person && !a.people.some((p) => String(p) === person)) throw new AppError('NOT_ON_SHIFT', 409);
+  if (!a.people.some((p) => String(p) === person)) throw new AppError('NOT_ON_SHIFT', 409);
   checkText(text);
   a.tasks.push({ person, text, done: false } as never);
   await a.save();
@@ -191,6 +192,7 @@ export const changeTask = async (
   const manager = mayManageTasks(actor, a);
   // A general task belongs to whoever is on the shift; a personal one only to its person.
   const own = task.person ? String(task.person) === actor.personId : onShift(actor, a);
+  if (patch.text !== undefined && !task.person) throw forbidden();
   if (!manager && !(own && patch.text === undefined)) throw forbidden();
   if (patch.text !== undefined) {
     checkText(patch.text);
@@ -204,6 +206,7 @@ export const changeTask = async (
 export const removeTask = async (actor: Actor, id: string, taskId: string) => {
   const a = await load(id);
   if (!mayManageTasks(actor, a)) throw forbidden();
+  if (a.tasks.some((t) => String(t._id) === taskId && !t.person)) throw forbidden();
   await AssignmentModel.updateOne({ _id: id }, { $pull: { tasks: { _id: taskId } } });
   announce('assignments', a.teams.map(String));
 };

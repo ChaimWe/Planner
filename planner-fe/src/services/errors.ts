@@ -41,7 +41,7 @@ const TEXT: Record<string, string | ((p: P) => string)> = {
   TEAM_IN_DEPARTMENT: (p) => `הצוות ${p.team ?? ''} כבר שייך למחלקה אחרת.`,
   REQUEST_EXISTS: 'כבר שלחתם בקשה. אפשר לעקוב אחריה כאן.',
   ALREADY_REGISTERED: 'כבר יש לכם משתמש במערכת.',
-  TERMS_CHANGED: 'התנאים עודכנו. רעננו את הדף וקראו אותם שוב.',
+  SHARED_ROLE: 'ההרשאה משותפת לכמה צוותים. כדי להסיר אותה מהצוות הזה, העבירו אותה לארכיון.',
 };
 export class ApiError extends Error {
   constructor(

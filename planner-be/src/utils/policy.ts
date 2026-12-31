@@ -13,6 +13,8 @@ export const LEVEL: Record<Role, number> = {
   admin: 6,
 };
 
+/** Who changes what belongs to a team: its lead, and the admin, who fixes things. The roles above only look. */
+const EDITORS: Role[] = ['teamLead', 'admin'];
 const LEADS: Role[] = ['teamLead', 'departmentLead', 'departmentHead', 'seniorManager', 'admin'];
 const OVER_TEAMS: Role[] = ['departmentLead', 'departmentHead', 'seniorManager', 'admin'];
 type TeamFlags = Pick<Team, 'allowTaskAssign'>;
@@ -24,29 +26,28 @@ export const seesTeam = (actor: Actor, teamId: string) =>
 export const can = {
   assign: (a: Actor, teamId: string, kind: Kind, team: TeamFlags) =>
     seesTeam(a, teamId) &&
-    (has(LEADS, a) ||
+    (has(EDITORS, a) ||
       (kind === 'chore' && (a.role === 'taskAssigner' || (a.role === 'readonly' && team.allowTaskAssign)))),
-  manageTasks: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(LEADS, a),
-  writeLeadNote: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(LEADS, a),
-  writeNotes: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(LEADS, a),
+  manageTasks: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(EDITORS, a),
+  writeLeadNote: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(EDITORS, a),
+  writeNotes: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(EDITORS, a),
   manageShift: (a: Actor, scope: Scope, teamIds: string[]) => {
     if (scope === 'section') return a.role === 'admin';
     if (!teamIds.length || !teamIds.every((id) => seesTeam(a, id))) return false;
-    return scope === 'department' ? has(OVER_TEAMS, a) : has(LEADS, a);
+    return has(scope === 'department' ? OVER_TEAMS : EDITORS, a);
   },
-  setWeight: (a: Actor) => has(['teamLead', 'admin'], a),
+  setWeight: (a: Actor) => has(EDITORS, a),
   deleteForever: (a: Actor) => a.role === 'admin',
-  manageMembers: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(LEADS, a),
+  manageMembers: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(EDITORS, a),
   /** Nobody gives a role above their own; admin is given by admin only. */
-  giveRole: (a: Actor, role: Role) => has(LEADS, a) && LEVEL[a.role] >= LEVEL[role],
-  editTeamSettings: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(LEADS, a),
+  giveRole: (a: Actor, role: Role) => has(EDITORS, a) && LEVEL[a.role] >= LEVEL[role],
+  editTeamSettings: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(EDITORS, a),
   administer: (a: Actor) => a.role === 'admin',
   readTables: (a: Actor) => has(LEADS, a),
   manageTables: (a: Actor) => has(OVER_TEAMS, a),
-  decideVacation: (a: Actor, teamId: string) =>
-    seesTeam(a, teamId) && has(['teamLead', 'departmentLead', 'departmentHead', 'seniorManager'], a),
+  decideVacation: (a: Actor, teamId: string) => seesTeam(a, teamId) && has(EDITORS, a),
   seePhones: (a: Actor) => LEVEL[a.role] >= 2,
-  readDuty: (a: Actor) => a.role !== 'visitor',
+  readDuty: (a: Actor) => has(LEADS, a),
   editDuty: (a: Actor, system: SystemCode | null) => {
     if (a.role === 'admin') return true;
     switch (system) {

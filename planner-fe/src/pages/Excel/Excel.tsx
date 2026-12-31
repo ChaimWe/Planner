@@ -30,17 +30,17 @@ import {
   weekStart,
   weekdayOf,
 } from '../../utils/dates';
-import { isLead } from '../../utils/permissions';
+import { canEdit, seesManagement } from '../../utils/permissions';
 import { byImportance, byOrder, isAvailable, recurs } from '../../utils/roster';
 import css from './Excel.module.css';
 
 const LIMIT = 20;
 /** The table that looks and works like a spreadsheet: arrows, copy, cut, paste, delete, undo. */
 export const Excel = observer(() => {
-  const lead = isLead(session.me);
+  const lead = canEdit(session.me);
   const { team, ...teamState } = useTeams();
   const ids = team ? [team.id] : undefined;
-  const wide = lead || session.me?.role === 'readonlyLead';
+  const wide = seesManagement(session.me);
   const count = wide ? 29 : 7;
   const from = weekStart(ui.date);
   const to = addDays(from, count - 1);

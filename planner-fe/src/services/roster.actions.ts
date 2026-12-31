@@ -176,7 +176,7 @@ export const removeTask = async (a: Assignment, task: Task) => {
   mapOne(a.id, (x) => ({ ...x, tasks: x.tasks.filter((t) => t.id !== task.id) }));
   if (await run(() => api.del(`/assignments/${a.id}/tasks/${task.id}`)))
     notifyUndo('המשימה נמחקה', () => {
-      void addTask(a, task.text, task.person);
+      void addTask(a, task.text, task.person!);
     });
 };
 /** Opens the empty shift first when needed: tasks and the lead's note live on a written assignment. */

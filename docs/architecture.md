@@ -53,6 +53,18 @@ A route with nothing to do besides calling a service calls it directly; a contro
 `stores/` (MobX: session, cache of server data, view choices) - `services/api.ts` (one axios client) - `components/common` (design
 system) - `pages/<Name>/<Name>.tsx` + css module. Tokens are in `theme/tokens.css`; antd reads the same values from `theme/antdTheme.ts`.
 
+## Speed
+
+- **Download.** The build writes a `.br` and a `.gz` copy beside every big file in `assets/` (`planner-fe/precompress.ts`), and the
+  server sends the one the browser takes (`middlewares/compress.ts`). The same file compresses the big JSON answers. The server reads
+  the list of files when it starts: after a new build, start it again.
+- **Drawing.** An answer from the server keeps every object that did not change (`utils/keepSame.ts`), and a part of the page whose
+  props are the same objects is not drawn again. On the assignment board and the workers table, a day, a card and a row get only
+  their own data. Pass them no new array, object or function at every drawing: `hooks/useSame.ts` has the tools for it.
+- **Painting.** A board has hundreds of cards, so what costs one card a little costs the board a lot. In a card, hide a button by
+  a transparent colour and not by `opacity`, and let a list scroll only under the pointer or the keyboard: each of these is a layer
+  that the browser arranges again at every click.
+
 ## Roles
 
 | Code | Name | Sees | Changes |

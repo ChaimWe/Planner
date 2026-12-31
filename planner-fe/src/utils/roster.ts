@@ -25,6 +25,16 @@ export const byOrder = (a: Shift, b: Shift) =>
 export const byImportance = (a: Shift, b: Shift) =>
   KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || Number(b.operational) - Number(a.operational) || a.order - b.order;
 
+/** What one person has on a day, the important first. `own` is the assignments of that person. */
+export const itemsOn = (date: string, own: Assignment[], shifts: Map<string, Shift>) =>
+  own
+    .filter((a) => a.date === date)
+    .flatMap((a) => {
+      const s = shifts.get(a.shift);
+      return s ? [{ a, s }] : [];
+    })
+    .sort((x, y) => byImportance(x.s, y.s));
+
 export const recurs = (s: Shift, date: string) =>
   s.kind === 'shift' && !s.optional && !s.archivedAt && s.scope !== 'section' && s.weekdays.includes(weekdayOf(date));
 
@@ -35,6 +45,7 @@ export interface Slot {
   assignment: Assignment | null;
   people: string[];
 }
+const NOBODY: string[] = [];
 /** The cards of a day: what is written, and an empty card for every fixed shift nobody was put on yet. */
 export const slotsOf = (date: string, shifts: Shift[], assignments: Assignment[]): Slot[] => {
   const byId = new Map(shifts.map((s) => [s.id, s]));
@@ -50,7 +61,7 @@ export const slotsOf = (date: string, shifts: Shift[], assignments: Assignment[]
     })),
     ...shifts
       .filter((s) => recurs(s, date) && !have.has(s.id))
-      .map((s) => ({ key: slotKey(s.id, date), shift: s, date, assignment: null, people: [] })),
+      .map((s) => ({ key: slotKey(s.id, date), shift: s, date, assignment: null, people: NOBODY })),
   ].sort((a, b) => byOrder(a.shift, b.shift));
 };
 

@@ -25,6 +25,10 @@ import css from './Home.module.css';
 
 const DayScreen = lazy(() => import('../DayScreen/DayScreen').then((m) => ({ default: m.DayScreen })));
 
+/** What the filter lets through. */
+const show = (s: Shift) =>
+  ui.shown.includes(s.kind) && !ui.hidden.includes(s.id) && (!ui.onlyOperational || s.operational);
+
 /** The team's calendar: what is written, by day, by row or by person. */
 export const Home = observer(() =>
   homeView() === 'teams' ? (
@@ -56,8 +60,6 @@ const TeamCalendar = observer(() => {
     return <Empty title="אין לכם עדיין צוות" text="כשראש הצוות יוסיף אתכם, הלוח שלו יופיע כאן." />;
 
   const personFilter = ui.onlyMine && me.role === 'readonly' ? [me.id] : ui.people;
-  const show = (s: Shift) =>
-    ui.shown.includes(s.kind) && !ui.hidden.includes(s.id) && (!ui.onlyOperational || s.operational);
   const body = () => {
     const all = [...shifts.data!, ...roster.data!.shifts.filter((s) => !shifts.data!.some((x) => x.id === s.id))];
     const slots = [from, ...days]

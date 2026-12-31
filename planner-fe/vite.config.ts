@@ -1,10 +1,11 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { precompress } from './precompress';
 
 const API = `http://localhost:${process.env.PORT ?? 4200}`;
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), precompress()],
   // One origin for the site and the API: the session cookie is never sent to another site.
   server: {
     port: 3200,

@@ -82,6 +82,10 @@ class UiStore {
         { once: true },
       );
   }
+  /** What kind of thing is held. Picking another person changes `held`, and not this. */
+  get heldType() {
+    return this.held?.type;
+  }
   setDark(dark: boolean, save = true) {
     this.dark = dark;
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';

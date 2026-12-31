@@ -2,6 +2,7 @@ import { makeAutoObservable, observable, runInAction } from 'mobx';
 import { useCallback, useEffect } from 'react';
 import { api } from '../services/api';
 import type { Topic } from '../types/types';
+import { keepSame } from '../utils/keepSame';
 
 /** Everything read from the server, kept by address. A message from the server marks a topic as old, and what is on screen is read again. */
 class Entry {
@@ -41,7 +42,7 @@ class DataStore {
       const data = await api.get(e.url);
       if (run === e.run)
         runInAction(() => {
-          e.data = data;
+          e.data = keepSame(e.data, data);
           e.error = null;
           e.loading = false;
         });
@@ -73,7 +74,7 @@ class DataStore {
       for (const e of this.entries.values()) {
         if (e.data === undefined || !e.url.startsWith(prefix)) continue;
         e.run += 1; // an answer already on its way is older than this change
-        e.data = change(e.data as T);
+        e.data = keepSame(e.data, change(e.data as T));
         e.loading = false;
       }
     });

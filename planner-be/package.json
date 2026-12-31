@@ -5,6 +5,7 @@
   "scripts": {
     "start": "tsx src/server.ts",
     "seed": "tsx scripts/seed.ts",
+    "migrate": "tsx scripts/migrate.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts"
   },

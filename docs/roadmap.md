@@ -19,7 +19,7 @@
 | R2 | Try sign-in through the organisation (SAML) in a test environment. `@node-saml/passport-saml` 5 replaced the deprecated `passport-saml` 3 | S6 |
 | R3 | Try the HR, directory and file-storage connections in a test environment | - |
 | R4 | `BACKUP_DIR` on another disk, and one restore on the real server | S8 |
-| R5 | Move the old data. The new model is different, so this needs its own script and a trial run | L8 |
+| R5 | Move the old data with `npm run migrate` (`migration.md`). The script was tried on made-up data only: a trial on a copy of the real data is still needed | L8 |
 | R6 | A check by a person who uses a screen reader, and by an outside accessibility examiner | A6 |
 
 ## Later

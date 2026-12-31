@@ -36,6 +36,7 @@ const results = [
       'tests/policy.test.ts',
       'tests/vacationTracks.test.ts',
       'tests/backup.test.ts',
+      'tests/migrate.test.ts',
     ]),
     step('lint', '.', ['node_modules/eslint/bin/eslint.js', '.', '--max-warnings', '0']),
     step('tests: site', 'planner-fe', [tsx, '--test', 'tests/unit/dates.test.ts', 'tests/unit/roster.test.ts']),

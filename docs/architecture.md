@@ -18,7 +18,7 @@ planner-be/
     services/             x.service.ts: the rules, and the adapters to other systems
     models/               x.model.ts: one collection per file; index.ts exports them all
     middlewares/ utils/ types/
-  scripts/                run by hand: seed.ts, backup.ts
+  scripts/                run by hand: seed.ts, backup.ts, migrate.ts (its rules are in migrate/, see migration.md)
   tests/                  x.test.ts and fixtures/
 planner-fe/
   src/

@@ -9,6 +9,7 @@ import { env } from './config/env';
 import { MongoSessionStore } from './config/sessionStore';
 import { COOKIE } from './controllers/auth.controllers';
 import { requirePerson } from './middlewares/auth';
+import { compressJson, compressedFiles } from './middlewares/compress';
 import { errorHandler } from './middlewares/errors';
 import { noStore, rateLimit, sameSiteOnly, securityHeaders } from './middlewares/security';
 import { adminRouter } from './routes/admin.routes';
@@ -46,7 +47,7 @@ export const createApp = () => {
   app.use(securityHeaders);
 
   const api = express.Router();
-  api.use(noStore, rateLimit(1200, 60));
+  api.use(noStore, compressJson, rateLimit(1200, 60));
   api.get('/hello', (_req, res) => {
     res.json({ ok: true });
   });
@@ -77,6 +78,7 @@ export const createApp = () => {
   if (fs.existsSync(path.join(dist, 'index.html'))) {
     const page = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
     app.use(
+      compressedFiles(dist),
       express.static(dist, {
         index: false,
         setHeaders: (res, file) => {

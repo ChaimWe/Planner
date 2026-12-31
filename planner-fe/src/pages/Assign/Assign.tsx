@@ -13,6 +13,7 @@ import { WorkerTable } from '../../components/WorkerTable/WorkerTable';
 import { useBoard } from '../../hooks/useBoard';
 import { useAction, useSame } from '../../hooks/useSame';
 import { session } from '../../stores/session.store';
+import { boardAhead } from '../../services/ahead';
 import { withQuery } from '../../services/api';
 import { useApi } from '../../stores/data.store';
 import { ui } from '../../stores/ui.store';
@@ -50,6 +51,7 @@ export const Assign = observer(() => {
   });
   const ready = Boolean(board.roster.data && board.shiftsState.data && board.membersState.data);
   const { date } = ui;
+  const teamId = team?.id;
   // The board opens on the chosen day, not on the Sunday it starts from.
   useEffect(() => {
     if (!ready || byUser) return;
@@ -61,6 +63,7 @@ export const Assign = observer(() => {
       box.current.scrollLeft = el.offsetLeft + el.offsetWidth - box.current.clientWidth - box.current.offsetLeft + 4;
   }, [ready, date, kind, byUser, team?.id]);
 
+  useEffect(() => (ready && teamId ? boardAhead(teamId, date, byUser) : undefined), [ready, teamId, date, byUser]);
   const slider = useBoardSlider(box);
   const notes = useApi<Note[]>(byUser && team ? withQuery('/notes', { from, to, teams: [team.id] }) : null, 'notes');
   const count: Record<string, number> = {};
@@ -145,8 +148,9 @@ export const Assign = observer(() => {
               role="region"
               aria-label="לוח השיבוץ"
             >
-              {daysFrom(from, 14).map((d) => (
+              {daysFrom(from, 14).map((d, i) => (
                 <BoardDay
+                  later={i >= 7}
                   key={d}
                   date={d}
                   kind={kind}

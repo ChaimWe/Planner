@@ -2,6 +2,7 @@ import { useDroppable } from '@dnd-kit/core';
 import { Tooltip } from 'antd';
 import { observer } from 'mobx-react';
 import { hereClass } from '../../components/ShiftCard/ShiftCard';
+import { useLater } from '../../hooks/useLater';
 import { useSelected } from '../../hooks/useSame';
 import { ui } from '../../stores/ui.store';
 import type { Assignment, Kind, Member } from '../../types/types';
@@ -20,11 +21,13 @@ interface Props {
   team: string;
   editable: boolean;
   drop: Drop;
+  /** Outside the screen when the board opens: its cards are drawn a moment after the week that is seen. */ later: boolean;
 }
 /** One day of the board: its cards, and how many people have no shift. */
-export const BoardDay = observer(({ date, kind, assignments, members, known, team, editable, drop }: Props) => {
+export const BoardDay = observer(({ date, kind, assignments, members, known, team, editable, drop, later }: Props) => {
+  const full = useLater(later);
   const { setNodeRef, isOver, active } = useDroppable({ id: `day-${date}`, data: { date }, disabled: !editable });
-  const slots = slotsOf(date, known.shifts, assignments).filter(
+  const slots = (full ? slotsOf(date, known.shifts, assignments) : []).filter(
     (s) => s.shift.kind === kind && (!ui.people.length || ui.people.some((p) => s.people.includes(p))),
   );
   const holding = ui.heldType === 'shift';
@@ -95,7 +98,7 @@ export const BoardDay = observer(({ date, kind, assignments, members, known, tea
               drop={drop}
             />
           ))}
-          {!slots.length && <p className={css.nobody}>אין {KIND_NAMES[kind]} ביום הזה</p>}
+          {full && !slots.length && <p className={css.nobody}>אין {KIND_NAMES[kind]} ביום הזה</p>}
         </div>
         {kind === 'shift' && (
           <Tooltip

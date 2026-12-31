@@ -14,13 +14,25 @@ class Entry {
   stale = true;
   users = 0;
   run = 0;
+  /** A page that opens after this moment reads again. */
+  goodUntil = Infinity;
   constructor(
     readonly url: string,
     readonly topics: Topic[],
   ) {
-    makeAutoObservable(this, { url: false, topics: false, users: false, run: false, data: observable.ref });
+    makeAutoObservable(this, {
+      url: false,
+      topics: false,
+      users: false,
+      run: false,
+      goodUntil: false,
+      data: observable.ref,
+    });
   }
 }
+
+/** How long an answer that was read ahead counts as new. */
+const AHEAD_MS = 30_000;
 
 class DataStore {
   entries = new Map<string, Entry>();
@@ -34,6 +46,7 @@ class DataStore {
   }
   async fetch(e: Entry) {
     const run = (e.run += 1);
+    e.goodUntil = Infinity;
     runInAction(() => {
       e.loading = true;
       e.stale = false;
@@ -53,6 +66,15 @@ class DataStore {
           e.loading = false;
         });
     }
+  }
+  /** Reads an address that a page is about to ask for. What is already here is shown at once anyway, and read again then. */
+  async ahead<T>(url: string, topics: Topic[]): Promise<T | undefined> {
+    const e = this.entry(url, topics);
+    if (e.users > 0 || !e.stale || e.data !== undefined) return e.data as T | undefined;
+    const reading = this.fetch(e);
+    e.goodUntil = Date.now() + AHEAD_MS;
+    await reading;
+    return e.data as T | undefined;
   }
   /** Several messages in a moment become one read. */
   invalidate(...topics: Topic[]) {
@@ -106,7 +128,7 @@ export const useApi = <T>(url: string | null, ...topics: Topic[]): ApiState<T> =
     // The entry may have been dropped between the first drawing and this moment.
     dataStore.entries.set(e.url, e);
     e.users += 1;
-    if (e.stale || e.error) void dataStore.fetch(e);
+    if (e.stale || e.error || Date.now() > e.goodUntil) void dataStore.fetch(e);
     return () => {
       e.users -= 1;
       if (e.users === 0) e.stale = true;

@@ -43,6 +43,7 @@ const results = [
     step('tests: site', 'planner-fe', [
       tsx,
       '--test',
+      'tests/unit/ahead.test.ts',
       'tests/unit/dates.test.ts',
       'tests/unit/keepSame.test.ts',
       'tests/unit/roster.test.ts',

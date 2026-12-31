@@ -1,0 +1,5 @@
+/* Lies over the part that is explained, so that the tooltip points at it. */
+.place {
+  position: absolute;
+  pointer-events: none;
+}

@@ -126,6 +126,8 @@ button.dayTitle {
   padding: 8px 0.7vh 4px;
   overflow: hidden auto;
   scrollbar-width: none;
+  /* The days outside the screen are not painted. The size of this box never comes from its cards here. */
+  content-visibility: auto;
 }
 .free {
   flex: none;
@@ -196,6 +198,10 @@ button.dayTitle {
     height: auto;
     min-height: 60dvh;
     scrollbar-width: auto;
+  }
+  /* Here the cards do set the height. */
+  .cards {
+    content-visibility: visible;
   }
   .dayTitle {
     min-height: var(--tap);

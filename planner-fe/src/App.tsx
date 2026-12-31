@@ -21,20 +21,21 @@ import { session } from './stores/session.store';
 import { ui } from './stores/ui.store';
 import { antdTheme } from './theme/antdTheme';
 import type { Role } from './types/types';
+import { load } from './utils/pages';
 import { canAssign, isAdmin, isLead, isOverTeams, seesManagement } from './utils/permissions';
 
-const page = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) =>
-  lazy(() => load().then((m) => ({ default: m[name] })));
-const Excel = page(() => import('./pages/Excel/Excel'), 'Excel');
-const Config = page(() => import('./pages/Config/Config'), 'Config');
-const Users = page(() => import('./pages/Users/Users'), 'Users');
-const Statistics = page(() => import('./pages/Statistics/Statistics'), 'Statistics');
-const Duty = page(() => import('./pages/Duty/Duty'), 'Duty');
-const Tables = page(() => import('./pages/Tables/Tables'), 'Tables');
-const AdminPage = page(() => import('./pages/AdminPage/AdminPage'), 'AdminPage');
-const AdminStatistics = page(() => import('./pages/AdminStatistics/AdminStatistics'), 'AdminStatistics');
-const Notes = page(() => import('./pages/Notes/Notes'), 'Notes');
-const Register = page(() => import('./pages/Register/Register'), 'Register');
+const page = <K extends string>(bring: () => Promise<Record<K, React.ComponentType>>, name: K) =>
+  lazy(() => bring().then((m) => ({ default: m[name] })));
+const Excel = page(load.Excel, 'Excel');
+const Config = page(load.Config, 'Config');
+const Users = page(load.Users, 'Users');
+const Statistics = page(load.Statistics, 'Statistics');
+const Duty = page(load.Duty, 'Duty');
+const Tables = page(load.Tables, 'Tables');
+const AdminPage = page(load.AdminPage, 'AdminPage');
+const AdminStatistics = page(load.AdminStatistics, 'AdminStatistics');
+const Notes = page(load.Notes, 'Notes');
+const Register = page(load.Register, 'Register');
 
 const Notifier = () => {
   const { message, modal } = AntApp.useApp();

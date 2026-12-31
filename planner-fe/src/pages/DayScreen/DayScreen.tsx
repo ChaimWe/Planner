@@ -43,9 +43,12 @@ export const DayScreen = observer(() => {
   const weekTeams = table ? table.teams.filter((id) => teams.some((t) => t.id === id)) : [];
   const week = useRoster(addDays(from, -1), days[6], weekTeams);
   const weekShifts = useShifts(weekTeams);
-  const day = useRoster(ui.date, ui.date, every);
-  const shifts = useShifts(every);
-  const members = useMembers(every);
+  // The day reads every team, which is much more than the week: only after the week is on screen.
+  const weekReady = tables.data && (!weekTeams.length || (week.data && weekShifts.data));
+  const dayTeams = part === 'day' || weekReady ? every : undefined;
+  const day = useRoster(ui.date, ui.date, dayTeams);
+  const shifts = useShifts(dayTeams);
+  const members = useMembers(dayTeams);
   const nameOf = (teamsOf: string[]) =>
     teamsOf
       .map((id) => teams.find((t) => t.id === id)?.name)

@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { useFitNames, type Fit } from '../../hooks/useFitNames';
+import { useAction, useSame } from '../../hooks/useSame';
 import type { PersonLite } from '../../types/types';
 import { shiftVars } from '../../utils/color';
 import { WEEKDAYS, dayjs, fmtDay, fmtShort, fmtTimes, today, weekdayOf } from '../../utils/dates';
@@ -11,18 +12,14 @@ const HOURS = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')
 const shortOf = ({ shift }: Slot) => (shift as Slot['shift'] & { short?: string }).short ?? shift.title;
 const WAYS: Fit[] = ['wrap', 'small', 'line', 'up', 'upSmall'];
 const waysOf = () => WAYS;
-/** One week of several teams: big day numbers on top, the hours on the right, and the names inside every shift. Opens on seven in the morning, so that the name of a morning shift is seen. */
-export const WeekGrid = ({
-  days,
-  slots,
-  people,
-  onPick,
-}: {
+interface Props {
   days: string[];
   slots: Slot[];
   people: PersonLite[];
   onPick: (s: Slot) => void;
-}) => {
+}
+/** One week of several teams: big day numbers on top, the hours on the right, and the names inside every shift. Opens on seven in the morning, so that the name of a morning shift is seen. */
+const Grid = memo(({ days, slots, people, onPick }: Props) => {
   const box = useRef<HTMLDivElement>(null);
   const body = useFitNames<HTMLDivElement>(waysOf);
   const first = days[0];
@@ -82,4 +79,8 @@ export const WeekGrid = ({
       </div>
     </div>
   );
-};
+});
+/** The page around the grid is drawn again whenever something else on it is read; the grid only when the week itself changed. */
+export const WeekGrid = ({ days, slots, people, onPick }: Props) => (
+  <Grid days={useSame(days)} slots={useSame(slots)} people={useSame(people)} onPick={useAction(onPick)} />
+);

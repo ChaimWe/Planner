@@ -28,7 +28,7 @@ planner-fe/
     hooks/ services/ stores/ theme/ types/ utils/
   tests/unit/             run by `npm test`
   tests/browser/          run in the open site: sizes, accessibility, roles, features, two windows
-tools/                    start, verify, backup, licences, palette
+tools/                    start, verify, backup, licences, palette; which MongoDB program to use, opening the browser
 eslint.config.js          one set of lint rules for the server, the site and the tools
 .prettierrc.json          the style of the code; the editor reads it too
 docs/                     this folder

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import { DB, PORTS, SITE, dataDir, root, startMongo } from './lib.mjs';
+import { openBrowser } from './openBrowser.mjs';
 
 const has = (flag) => process.argv.includes(flag);
 const built = has('--built');
@@ -88,4 +89,4 @@ if (!built) {
   await until(() => isOpen(PORTS.site));
 }
 console.log(`\nPlanner is running: ${site}\nKeep this window open. Press Ctrl+C to stop.\n`);
-if (!has('--no-open')) spawn('cmd', ['/c', 'start', '', site], { stdio: 'ignore' });
+if (!has('--no-open')) openBrowser(site);

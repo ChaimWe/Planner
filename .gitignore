@@ -17,6 +17,10 @@ planner-be/dist/
 planner-fe/dist/
 *.tsbuildinfo
 
+# Files of the operating system
+.DS_Store
+Thumbs.db
+
 # Local data
 /data/
 /backups/
